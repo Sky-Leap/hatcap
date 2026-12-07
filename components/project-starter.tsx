@@ -1,13 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import {
-  ArrowRight,
-  ArrowUpRight,
-  MessageCircle,
-  RotateCcw,
-  X,
-} from "lucide-react";
+import { ArrowRight, MessageCircle, RotateCcw, X } from "lucide-react";
 import { Message, MessageContent } from "@/components/ui/message";
 import { Bubble, BubbleContent } from "@/components/ui/bubble";
 import {
@@ -20,20 +14,25 @@ import {
 } from "@/components/ui/message-scroller";
 
 type Turn = { role: "assistant" | "user"; text: string };
-const questions = [
-  "First things first: what are you creating, and who is it for?",
-  "What pages or sections do you imagine? For example: home, about, work, and contact.",
-  "What should it feel like? Tell me about the mood, colors, or a visual reference.",
+
+const MAX_HISTORY = 20;
+const MAX_MESSAGE_LENGTH = 1000;
+const STARTER_IDEAS = [
+  "Portfolio for a photographer",
+  "Landing page for a coffee shop",
+  "Online store for handmade jewelry",
+  "Booking page for a yoga studio",
+  "Website for a local architecture firm",
+  "Blog for a travel storyteller",
+  "Event page for a music festival",
+  "Landing page for a SaaS startup",
 ];
-const initial: Turn[] = [{ role: "assistant", text: questions[0] }];
 
 export function ProjectStarter() {
   const dialog = useRef<HTMLDialogElement>(null);
-  const [turns, setTurns] = useState<Turn[]>(initial);
-  const [answers, setAnswers] = useState<string[]>([]);
+  const [turns, setTurns] = useState<Turn[]>([]);
   const [input, setInput] = useState("");
   const [loading, setLoading] = useState(false);
-  const [complete, setComplete] = useState(false);
   const [error, setError] = useState("");
 
   useEffect(() => {
@@ -45,29 +44,27 @@ export function ProjectStarter() {
   }, []);
 
   function reset() {
-    setTurns(initial);
-    setAnswers([]);
+    setTurns([]);
     setInput("");
-    setComplete(false);
     setError("");
   }
 
-  async function generate(values: string[]) {
+  async function requestReply(history: Turn[]) {
     setLoading(true);
     setError("");
     try {
       const response = await fetch("/api/project-starter", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ answers: values }),
+        body: JSON.stringify({
+          messages: history
+            .slice(-MAX_HISTORY)
+            .map(({ role, text }) => ({ role, content: text })),
+        }),
       });
       const data = await response.json();
       if (!response.ok) throw new Error(data.error || "Something went wrong.");
-      setTurns((current) => [
-        ...current,
-        { role: "assistant", text: data.text },
-      ]);
-      setComplete(values.length === questions.length);
+      setTurns((current) => [...current, { role: "assistant", text: data.text }]);
     } catch (err) {
       setError(
         err instanceof Error
@@ -79,23 +76,18 @@ export function ProjectStarter() {
     }
   }
 
+  function sendMessage(content: string) {
+    const text = content.trim();
+    if (!text || loading) return;
+    const next: Turn[] = [...turns, { role: "user", text }];
+    setTurns(next);
+    setInput("");
+    void requestReply(next);
+  }
+
   function submit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    const value = input.trim();
-    if (
-      !value ||
-      loading ||
-      complete ||
-      error ||
-      answers.length >= questions.length
-    )
-      return;
-    const next = [...answers, value];
-    setAnswers(next);
-    setInput("");
-    setError("");
-    setTurns((current) => [...current, { role: "user", text: value }]);
-    void generate(next);
+    sendMessage(input);
   }
 
   return (
@@ -126,7 +118,7 @@ export function ProjectStarter() {
               <h2 id="starter-title">
                 Let&apos;s make a start<span>.</span>
               </h2>
-              <p>A little conversation. A big first idea.</p>
+              <p>Pick a starting idea or ask anything about your project.</p>
             </div>
             <button
               type="button"
@@ -139,9 +131,9 @@ export function ProjectStarter() {
           </header>
           <div className="starter-progress">
             <span>
-              {complete
-                ? "YOUR CONCEPT IS READY"
-                : `YOUR IDEA / STEP ${Math.min(answers.length + 1, 3)} OF 3`}
+              {turns.length === 0
+                ? "CHOOSE AN IDEA OR ASK"
+                : `CONVERSATION / ${turns.length} MESSAGES`}
             </span>
             <button type="button" onClick={reset} disabled={loading}>
               <RotateCcw size={13} /> Start over
@@ -154,6 +146,31 @@ export function ProjectStarter() {
                   className="starter-messages"
                   aria-live="polite"
                 >
+                  {turns.length === 0 && (
+                    <MessageScrollerItem>
+                      <div className="starter-intro">
+                        <p>
+                          Hi, I am the HATCAP AI. Pick a starting idea or describe
+                          your own. I can help with pages, mood, structure, and
+                          next steps.
+                        </p>
+                        <ul className="starter-chips" aria-label="Starter ideas">
+                          {STARTER_IDEAS.map((idea) => (
+                            <li key={idea}>
+                              <button
+                                type="button"
+                                className="starter-chip"
+                                onClick={() => sendMessage(idea)}
+                                disabled={loading}
+                              >
+                                {idea}
+                              </button>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    </MessageScrollerItem>
+                  )}
                   {turns.map((turn, i) => (
                     <MessageScrollerItem
                       key={i}
@@ -194,69 +211,47 @@ export function ProjectStarter() {
           {error && (
             <div className="starter-error" role="alert">
               {error}{" "}
-              <button type="button" onClick={() => void generate(answers)}>
+              <button type="button" onClick={() => void requestReply(turns)}>
                 Try again
               </button>
             </div>
           )}
-          {complete ? (
-            <div className="starter-finished">
-              <p>
-                This is an AI-generated starting point, not a finished website.
-              </p>
-              <a
-                href={`mailto:hello@arqos.studio?subject=${encodeURIComponent("Let’s discuss my website idea")}&body=${encodeURIComponent(turns[turns.length - 1]?.text || "")}`}
-              >
-                Talk to the studio <ArrowUpRight size={16} />
-              </a>
-            </div>
-          ) : (
-            <form className="starter-form" onSubmit={submit}>
-              <label className="sr-only" htmlFor="starter-input">
-                Your answer
-              </label>
-              <textarea
-                id="starter-input"
-                value={input}
-                maxLength={500}
-                disabled={
-                  loading ||
-                  Boolean(error) ||
-                  answers.length >= questions.length
+          <form className="starter-form" onSubmit={submit}>
+            <label className="sr-only" htmlFor="starter-input">
+              Your message
+            </label>
+            <textarea
+              id="starter-input"
+              value={input}
+              maxLength={MAX_MESSAGE_LENGTH}
+              disabled={loading}
+              onChange={(event) => setInput(event.target.value)}
+              onKeyDown={(event) => {
+                if (
+                  event.key === "Enter" &&
+                  !event.shiftKey &&
+                  !event.nativeEvent.isComposing &&
+                  event.keyCode !== 229
+                ) {
+                  event.preventDefault();
+                  event.currentTarget.form?.requestSubmit();
                 }
-                onChange={(event) => setInput(event.target.value)}
-                onKeyDown={(event) => {
-                  if (
-                    event.key === "Enter" &&
-                    !event.shiftKey &&
-                    !event.nativeEvent.isComposing &&
-                    event.keyCode !== 229
-                  ) {
-                    event.preventDefault();
-                    event.currentTarget.form?.requestSubmit();
-                  }
-                }}
-                placeholder={
-                  answers.length === 0
-                    ? "Tell us about your idea..."
-                    : "Type your answer..."
-                }
-                rows={2}
-              />
-              <button
-                type="submit"
-                disabled={
-                  !input.trim() ||
-                  loading ||
-                  Boolean(error) ||
-                  answers.length >= questions.length
-                }
-                aria-label="Send answer"
-              >
-                <ArrowRight size={20} />
-              </button>
-            </form>
-          )}
+              }}
+              placeholder={
+                turns.length === 0
+                  ? "Describe your idea..."
+                  : "Type your message..."
+              }
+              rows={2}
+            />
+            <button
+              type="submit"
+              disabled={!input.trim() || loading}
+              aria-label="Send message"
+            >
+              <ArrowRight size={20} />
+            </button>
+          </form>
           <div className="starter-footnote">
             AN EXPERIMENT IN DESIGN INTELLIGENCE <span>✳</span>
           </div>

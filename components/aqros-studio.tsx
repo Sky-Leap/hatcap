@@ -14,7 +14,21 @@ import { useState } from "react";
 import { AqrosProjectDetail } from "./aqros-project-detail";
 import { WebsiteFaq } from "./website-faq";
 import { ThemeToggle } from "./theme-toggle";
+import { HeroSlides, type HeroSlide } from "./hero-slides";
 import type { AqrosProject } from "./aqros-project-data";
+
+const heroSlides: HeroSlide[] = [
+  {
+    src: "/aqros-assets/images/gAOqQ7ashqfpKB5NgxNSCeq2ncc.width_4796_height_4032.webp",
+    alt: "Expressive portrait from the HatCap Studio design archive",
+    variant: "photo",
+  },
+  {
+    src: "/aqros-assets/images/t6x4O3L4nPLO98SgFEaoOlGt4.width_2948_height_670.webp",
+    alt: "",
+    variant: "wordmark",
+  },
+];
 
 const nav = [
   { label: "Studio", href: "/studio" },
@@ -207,11 +221,7 @@ function Home({
     <>
       <section className="hero reference-hero">
         <div className="reference-hero-photo">
-          <img
-            src="/aqros-assets/images/gAOqQ7ashqfpKB5NgxNSCeq2ncc.width_4796_height_4032.webp"
-            alt="Expressive portrait from the HatCap Studio design archive"
-            fetchPriority="high"
-          />
+          <HeroSlides slides={heroSlides} />
         </div>
         <div className="reference-hero-content">
           <span className="eyebrow">

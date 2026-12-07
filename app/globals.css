@@ -1139,6 +1139,18 @@ button {
   height: 100%;
   object-fit: cover;
   object-position: center 46%;
+  transform: scale(1.08) translateX(2.5%);
+  animation: studio-visual-pan 10s ease-in-out infinite;
+  will-change: transform;
+}
+@keyframes studio-visual-pan {
+  0%,
+  100% {
+    transform: scale(1.08) translateX(2.5%);
+  }
+  50% {
+    transform: scale(1.08) translateX(-2.5%);
+  }
 }
 .studio-visual-label {
   position: absolute;
@@ -1480,6 +1492,11 @@ button {
   }
 }
 @media (prefers-reduced-motion: reduce) {
+  .studio-visual img {
+    animation: none;
+    transform: none;
+  }
+
   *,
   *::before,
   *::after {

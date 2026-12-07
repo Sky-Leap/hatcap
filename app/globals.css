@@ -891,6 +891,50 @@ button {
 .project-card:hover .project-image img {
   transform: scale(1.035);
 }
+.work-page .project-image {
+  animation: work-image-tone 16s ease-in-out infinite;
+}
+.work-page .project-image img {
+  translate: 3% 0;
+  animation: work-image-pan 16s ease-in-out infinite;
+  will-change: transform, translate;
+}
+.work-page .project-card:nth-child(4n + 2) .project-image,
+.work-page .project-card:nth-child(4n + 2) .project-image img {
+  animation-delay: -4s;
+}
+.work-page .project-card:nth-child(4n + 3) .project-image,
+.work-page .project-card:nth-child(4n + 3) .project-image img {
+  animation-delay: -8s;
+}
+.work-page .project-card:nth-child(4n + 4) .project-image,
+.work-page .project-card:nth-child(4n + 4) .project-image img {
+  animation-delay: -12s;
+}
+@keyframes work-image-pan {
+  0%,
+  100% {
+    translate: 3% 0;
+  }
+  50% {
+    translate: -3% 0;
+  }
+}
+@keyframes work-image-tone {
+  0%,
+  100% {
+    background-color: #e9e8e2;
+  }
+  25% {
+    background-color: #e9e1eb;
+  }
+  50% {
+    background-color: #dddcd7;
+  }
+  75% {
+    background-color: #e8ebdd;
+  }
+}
 .image-arrow {
   position: absolute;
   right: 17px;
@@ -1495,6 +1539,14 @@ button {
   .studio-visual img {
     animation: none;
     transform: none;
+  }
+  .work-page .project-image,
+  .work-page .project-image img {
+    animation: none;
+  }
+  .work-page .project-image img {
+    scale: none;
+    translate: none;
   }
 
   *,

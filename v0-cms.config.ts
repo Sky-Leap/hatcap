@@ -70,6 +70,24 @@ export default defineConfig({
         gallery: z.array(z.object({ image: fields.image(), alt: z.string() })).min(1),
       }),
     }),
+    films: defineCollection({
+      label: 'Studio films',
+      body: false,
+      titleField: 'title',
+      schema: z.object({
+        title: z.string(),
+        description: fields.textarea(),
+        status: z.enum(['draft', 'published']),
+        cover: fields.image(),
+        coverAlt: z.string(),
+        chapters: z.array(z.object({
+          image: fields.image(),
+          alt: z.string(),
+          title: z.string(),
+          quote: fields.textarea(),
+        })).min(2),
+      }),
+    }),
     journal: defineCollection({
       label: 'Journal',
       schema: z.object({

@@ -1,11 +1,12 @@
 import { AqrosStudio } from "@/components/aqros-studio";
-import { cms, getProjects } from "@/lib/cms";
+import { cms, getFilms, getProjects } from "@/lib/cms";
 import { PageEditorial } from "@/components/page-editorial";
 
 export default async function Page() {
-  const [projects, entries] = await Promise.all([
+  const [projects, entries, films] = await Promise.all([
     getProjects(),
     cms.getEntries("journal"),
+    getFilms(),
   ]);
   const journal = entries
     .filter((entry) => entry.data.status === "published")
@@ -19,6 +20,7 @@ export default async function Page() {
     <AqrosStudio
       projects={projects}
       journal={journal}
+      films={films}
       editorial={<PageEditorial slug="home" />}
     />
   );

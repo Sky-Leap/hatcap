@@ -211,12 +211,22 @@ function ProjectGrid({
   );
 }
 
+type FilmPreview = {
+  slug: string;
+  title: string;
+  description: string;
+  cover: string;
+  coverAlt: string;
+};
+
 function Home({
   projects,
   journal,
+  films,
 }: {
   projects: AqrosProject[];
   journal: JournalPreview[];
+  films: FilmPreview[];
 }) {
   const [activeHeroVariant, setActiveHeroVariant] = useState<HeroSlide["variant"]>(
     heroSlides[0]?.variant,
@@ -303,7 +313,7 @@ function Home({
         </div>
         <ProjectGrid projects={projects} limit={3} />
       </section>
-      <HomeFilm />
+      <HomeFilm films={films} />
       <section className="services-section section-pad">
         <div className="section-kicker">
           <span>04 / WHAT WE DO</span>
@@ -518,11 +528,13 @@ export function AqrosStudio({
   editorial,
   projects = [],
   journal = [],
+  films = [],
 }: {
   children?: React.ReactNode;
   editorial?: React.ReactNode;
   projects?: AqrosProject[];
   journal?: JournalPreview[];
+  films?: FilmPreview[];
 }) {
   const pathname = usePathname();
   const projectIndex = pathname.startsWith("/work/")
@@ -545,7 +557,7 @@ export function AqrosStudio({
     ) : pathname === "/pricing" ? (
       <Pricing />
     ) : (
-      <Home projects={projects} journal={journal} />
+      <Home projects={projects} journal={journal} films={films} />
     ));
   return (
     <div className={`studio-shell ${pathname === "/" ? "home-shell" : ""}`}>

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
 import { ArrowLeft, ArrowRight, Pause, Play, X } from "lucide-react";
 
 const storySlides = [
@@ -26,7 +27,15 @@ const storySlides = [
 
 const STORY_DURATION = 8000;
 
-export function HomeFilm() {
+type FilmPreview = {
+  slug: string;
+  title: string;
+  description: string;
+  cover: string;
+  coverAlt: string;
+};
+
+export function HomeFilm({ films }: { films: FilmPreview[] }) {
   const [isOpen, setIsOpen] = useState(false);
   const [isPlaying, setIsPlaying] = useState(true);
   const [activeIndex, setActiveIndex] = useState(0);
@@ -115,6 +124,22 @@ export function HomeFilm() {
             <span className="home-film-duration">00:24</span>
           </button>
         </div>
+        {films.length > 0 && (
+          <div className="film-teaser-grid" aria-label="More studio films">
+            {films.map((film, index) => (
+              <Link className="film-teaser" href={`/film/${film.slug}`} key={film.slug}>
+                <span className="film-teaser-image">
+                  <img src={film.cover} alt={film.coverAlt} loading="lazy" />
+                  <span className="film-teaser-index">FILM 0{index + 1}</span>
+                </span>
+                <span className="film-teaser-meta">
+                  <span><strong>{film.title}</strong><small>{film.description}</small></span>
+                  <ArrowRight aria-hidden="true" />
+                </span>
+              </Link>
+            ))}
+          </div>
+        )}
       </section>
 
       {isOpen && (

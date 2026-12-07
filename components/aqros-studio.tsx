@@ -228,24 +228,14 @@ function Home({
   journal: JournalPreview[];
   films: FilmPreview[];
 }) {
-  const [activeHeroVariant, setActiveHeroVariant] = useState<HeroSlide["variant"]>(
-    heroSlides[0]?.variant,
-  );
-
   return (
     <>
       <section className="hero reference-hero">
         <div className="reference-hero-photo">
-          <HeroSlides
-            slides={heroSlides}
-            onActiveVariantChange={setActiveHeroVariant}
-          />
+          <HeroSlides slides={heroSlides} />
         </div>
         <div className="reference-hero-content">
-          <div
-            className={`reference-hero-copy ${activeHeroVariant === "wordmark" ? "is-hidden" : ""}`}
-            aria-hidden={activeHeroVariant === "wordmark"}
-          >
+          <div className="reference-hero-copy">
             <span className="eyebrow">
               HatCap® &nbsp; / &nbsp; INDEPENDENT CREATIVE STUDIO
             </span>

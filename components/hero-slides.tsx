@@ -10,13 +10,7 @@ export type HeroSlide = {
 
 const SLIDE_INTERVAL_MS = 8000;
 
-export function HeroSlides({
-  slides,
-  onActiveVariantChange,
-}: {
-  slides: HeroSlide[];
-  onActiveVariantChange?: (variant: HeroSlide["variant"]) => void;
-}) {
+export function HeroSlides({ slides }: { slides: HeroSlide[] }) {
   const [activeIndex, setActiveIndex] = useState(0);
 
   useEffect(() => {
@@ -30,9 +24,6 @@ export function HeroSlides({
     return () => window.clearInterval(timer);
   }, [slides.length]);
 
-  useEffect(() => {
-    onActiveVariantChange?.(slides[activeIndex]?.variant);
-  }, [activeIndex, onActiveVariantChange, slides]);
 
   return (
     <>

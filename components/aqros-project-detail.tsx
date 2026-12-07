@@ -27,7 +27,7 @@ export function AqrosProjectDetail({
             View step-by-step <ArrowDown size={16} aria-hidden="true" />
           </a>
         </div>
-        <div className={`case-cover case-cover-${project.color}`}>
+        <div className={`case-cover case-cover-${project.color} warm-light-frame`}>
           <img src={project.image} alt={`${project.name} project cover`} />
           <span className="case-cover-caption">
             HatCap STUDIO&nbsp; / &nbsp;PROJECT FILE&nbsp; / &nbsp;2026
@@ -76,7 +76,7 @@ export function AqrosProjectDetail({
           ))}
         </div>
       </section>
-      <section className="case-image-wide">
+      <section className="case-image-wide warm-light-frame">
         <img
           src={project.gallery[0].image}
           alt={project.gallery[0].alt}
@@ -138,7 +138,7 @@ export function AqrosProjectDetail({
         <div className="case-gallery-grid">
           {project.gallery.map((image, i) => (
             <figure
-              className={`case-gallery-image case-gallery-${i + 1}`}
+              className={`case-gallery-image warm-light-frame case-gallery-${i + 1}`}
               key={image.image}
             >
               <img src={image.image} alt={image.alt} loading="lazy" />

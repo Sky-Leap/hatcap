@@ -923,16 +923,70 @@ button {
 @keyframes work-image-tone {
   0%,
   100% {
-    background-color: #e9e8e2;
-  }
-  25% {
-    background-color: #e9e1eb;
+    background-color: color-mix(
+      in srgb,
+      var(--image-glow-yellow) 32%,
+      var(--background)
+    );
   }
   50% {
-    background-color: #dddcd7;
+    background-color: color-mix(
+      in srgb,
+      var(--image-glow-orange) 32%,
+      var(--background)
+    );
   }
-  75% {
-    background-color: #e8ebdd;
+}
+.warm-light-frame,
+.work-page .project-image {
+  position: relative;
+  overflow: hidden;
+  --image-glow-yellow: #f4d782;
+  --image-glow-orange: #efa170;
+}
+.warm-light-frame {
+  animation: work-image-tone 16s ease-in-out infinite;
+}
+.warm-light-frame img {
+  translate: 3% 0;
+  animation: work-image-pan 16s ease-in-out infinite;
+  will-change: translate;
+}
+.warm-light-frame::before,
+.warm-light-frame::after,
+.work-page .project-image::before,
+.work-page .project-image::after {
+  content: "";
+  position: absolute;
+  z-index: 3;
+  top: -40%;
+  width: 2px;
+  height: 40%;
+  border-radius: 999px;
+  background: linear-gradient(
+    180deg,
+    transparent,
+    var(--image-glow-yellow) 38%,
+    var(--image-glow-orange) 62%,
+    transparent
+  );
+  filter: drop-shadow(0 0 5px var(--image-glow-yellow))
+    drop-shadow(0 0 8px var(--image-glow-orange));
+  pointer-events: none;
+  animation: image-edge-light 8s linear infinite;
+}
+.warm-light-frame::before,
+.work-page .project-image::before {
+  left: 0;
+}
+.warm-light-frame::after,
+.work-page .project-image::after {
+  right: 0;
+  animation-delay: -4s;
+}
+@keyframes image-edge-light {
+  to {
+    transform: translateY(350%);
   }
 }
 .image-arrow {
@@ -1540,13 +1594,21 @@ button {
     animation: none;
     transform: none;
   }
+  .warm-light-frame,
+  .warm-light-frame img,
+  .warm-light-frame::before,
+  .warm-light-frame::after,
   .work-page .project-image,
-  .work-page .project-image img {
-    animation: none;
+  .work-page .project-image img,
+  .work-page .project-image::before,
+  .work-page .project-image::after {
+    animation: none !important;
   }
+  .warm-light-frame img,
   .work-page .project-image img {
     scale: none;
     translate: none;
+    will-change: auto;
   }
 
   *,
@@ -2995,6 +3057,11 @@ button {
   .journal-enter-image {
     animation: journal-arrive 0.8s 0.12s ease both;
   }
+  .journal-detail-image.warm-light-frame {
+    animation:
+      work-image-tone 16s ease-in-out infinite,
+      journal-arrive 0.8s 0.12s ease both;
+  }
   @keyframes journal-arrive {
     from {
       opacity: 0;
@@ -3055,10 +3122,15 @@ button {
   gap: 12px;
   align-items: start;
 }
-.archive-project img {
+.archive-project-image {
   grid-column: 1 / -1;
-  width: 100%;
   aspect-ratio: 1.25;
+  background: var(--secondary);
+}
+.archive-project-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
   object-fit: cover;
 }
 .archive-project h2 {

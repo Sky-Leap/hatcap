@@ -74,7 +74,7 @@ export default async function JournalArticle({ params }: ArticleProps) {
           </div>
         </header>
         {entry.data.image && (
-          <figure className="journal-detail-image journal-enter-image">
+          <figure className="journal-detail-image journal-enter-image warm-light-frame">
             <img src={entry.data.image} alt={entry.data.imageAlt || ""} />
           </figure>
         )}
@@ -117,7 +117,7 @@ export default async function JournalArticle({ params }: ArticleProps) {
                     href={`/journal/${item.slug}`}
                   >
                     {item.data.image && (
-                      <div className="journal-card-image">
+                      <div className="journal-card-image warm-light-frame">
                         <img
                           src={item.data.image}
                           alt={item.data.imageAlt || ""}

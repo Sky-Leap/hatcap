@@ -10,6 +10,8 @@ export async function PageEditorial({
   const entry = await cms.getEntry("pages", slug);
   if (!entry) return null;
   const story = entry.data;
+  const shouldAnimateImage =
+    slug === "work" || slug === "journal" || slug === "archive";
   return (
     <section className="section-pad page-editorial">
       <div className="section-kicker">
@@ -17,7 +19,11 @@ export async function PageEditorial({
         <span>ARQOS STUDIO</span>
       </div>
       <div className="page-editorial-layout">
-        <div className="page-editorial-image">
+        <div
+          className={`page-editorial-image${
+            shouldAnimateImage ? " warm-light-frame" : ""
+          }`}
+        >
           <img src={story.image} alt={story.imageAlt} loading="lazy" />
         </div>
         <div className="page-editorial-copy">

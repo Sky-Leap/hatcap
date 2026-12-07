@@ -1,6 +1,7 @@
 import { Analytics } from '@vercel/analytics/next'
 import type { Metadata, Viewport } from 'next'
 import './globals.css'
+import './reading.css'
 import { ProjectStarter } from '@/components/project-starter'
 
 export const metadata: Metadata = {

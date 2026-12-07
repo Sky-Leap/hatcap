@@ -100,5 +100,43 @@ export default defineConfig({
         status: z.enum(['draft', 'published']),
       }),
     }),
+    novels: defineCollection({
+      label: 'Novels',
+      schema: z.object({
+        title: z.string(),
+        description: fields.textarea(),
+        author: z.string(),
+        genre: z.string(),
+        image: fields.image().optional(),
+        imageAlt: z.string().optional(),
+        date: z.string(),
+        status: z.enum(['draft', 'published']),
+      }),
+    }),
+    blogs: defineCollection({
+      label: 'Blogs',
+      schema: z.object({
+        title: z.string(),
+        description: fields.textarea(),
+        author: z.string(),
+        category: z.string(),
+        image: fields.image().optional(),
+        imageAlt: z.string().optional(),
+        date: z.string(),
+        status: z.enum(['draft', 'published']),
+      }),
+    }),
+    poems: defineCollection({
+      label: 'Poems',
+      schema: z.object({
+        title: z.string(),
+        description: fields.textarea(),
+        author: z.string(),
+        image: fields.image().optional(),
+        imageAlt: z.string().optional(),
+        date: z.string(),
+        status: z.enum(['draft', 'published']),
+      }),
+    }),
   },
 })

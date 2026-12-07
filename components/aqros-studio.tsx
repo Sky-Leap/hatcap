@@ -22,6 +22,7 @@ const nav = [
   { label: "Studio", href: "/studio" },
   { label: "Work", href: "/work" },
   { label: "Journal", href: "/journal" },
+  { label: "Reading", href: "/reading" },
   { label: "Archive", href: "/archive" },
   { label: "Pricing", href: "/pricing" },
 ];
@@ -494,6 +495,30 @@ function Pricing() {
               Tell us what you&apos;re imagining.
             </a>
           </p>
+        </div>
+      </section>
+      <section className="section-pad pricing-visuals" aria-labelledby="pricing-visuals-title">
+        <div className="section-kicker">
+          <span id="pricing-visuals-title">A FEW THINGS WE MAKE</span>
+          <span>IMAGE STUDIES / 09</span>
+        </div>
+        <div className="pricing-visual-grid">
+          {[
+            { src: "/aqros-assets/images/0lIYsczkL565RKkuliEgly3MKRk.width_1694_height_1490.png", alt: "Monochrome close-up of a black bottle covered in foam", caption: "Black bottle / product study" },
+            { src: "/aqros-assets/images/BOHZzqi3UO6xUpG9tgWcqzOfU.width_736_height_977.jpg", alt: "Sculptural four-leaf clover in polished metal on burgundy", caption: "Polished clover / object study" },
+            { src: "/aqros-assets/images/hDFmjbmSDQ4iTs6M1y2aLvzO2zY.width_1452_height_1854.webp", alt: "Amber fragrance bottle against a warm backdrop", caption: "Amber bottle / fragrance identity" },
+            { src: "/aqros-assets/images/OxHNHx8HXIynYlFKTd7VqBfHxyo.width_6003_height_3169.webp", alt: "Red-lit overhead view of a sports car", caption: "Red light / motion study" },
+            { src: "/aqros-assets/images/X4pYm0L72vtwiZQ3F8BIR1sJ9G4.width_1200_height_1551.webp", alt: "Futuristic helmet rendered in black and white", caption: "Future form / concept study" },
+            { src: "/aqros-assets/images/xUou32s0MUD9TosECkowqf689s.width_2316_height_1366.webp", alt: "White flowers and citrus slices arranged as a still life", caption: "Citrus and bloom / still life" },
+            { src: "/aqros-assets/images/Vs6tLW4jUjWu4DTws7jannb0cyg.width_1200_height_675.webp", alt: "Yellow sports coupe seen from directly above", caption: "Yellow coupe / overhead study" },
+            { src: "/aqros-assets/images/8M3jomR34qVpCi2UsoilGsBqpQ.width_1646_height_935.webp", alt: "Sculptural black-and-white object on a dark field", caption: "Dark matter / sculptural study" },
+            { src: "/aqros-assets/images/xsVTUUqtRuMNLnql8NGmEJKBOEk.width_1038_height_1536.png", alt: "Reflective silver human bust with a finely ridged surface", caption: "Silver figure / material study" },
+          ].map((image) => (
+            <figure className="pricing-visual" key={image.src}>
+              <div className="pricing-visual-image"><img src={image.src} alt={image.alt} loading="lazy" /></div>
+              <figcaption>{image.caption}</figcaption>
+            </figure>
+          ))}
         </div>
       </section>
       <WebsiteFaq />

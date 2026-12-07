@@ -217,24 +217,36 @@ function Home({
   projects: AqrosProject[];
   journal: JournalPreview[];
 }) {
+  const [activeHeroVariant, setActiveHeroVariant] = useState<HeroSlide["variant"]>(
+    heroSlides[0]?.variant,
+  );
+
   return (
     <>
       <section className="hero reference-hero">
         <div className="reference-hero-photo">
-          <HeroSlides slides={heroSlides} />
+          <HeroSlides
+            slides={heroSlides}
+            onActiveVariantChange={setActiveHeroVariant}
+          />
         </div>
         <div className="reference-hero-content">
-          <span className="eyebrow">
-            HatCap® &nbsp; / &nbsp; INDEPENDENT CREATIVE STUDIO
-          </span>
-          <h1>
-            AI-Driven Studio<span className="registered-mark">®</span>
-          </h1>
-          <p>
-            It&apos;s not just a studio.
-            <br />
-            It&apos;s a design intelligence lab.
-          </p>
+          <div
+            className={`reference-hero-copy ${activeHeroVariant === "wordmark" ? "is-hidden" : ""}`}
+            aria-hidden={activeHeroVariant === "wordmark"}
+          >
+            <span className="eyebrow">
+              HatCap® &nbsp; / &nbsp; INDEPENDENT CREATIVE STUDIO
+            </span>
+            <h1>
+              AI-Driven Studio<span className="registered-mark">®</span>
+            </h1>
+            <p>
+              It&apos;s not just a studio.
+              <br />
+              It&apos;s a design intelligence lab.
+            </p>
+          </div>
           <button
             type="button"
             className="hero-demo-button"

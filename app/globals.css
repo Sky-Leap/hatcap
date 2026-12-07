@@ -2573,63 +2573,65 @@ button {
   inset: 0;
   opacity: 0;
   transform: translateX(2.5%);
-  animation: hero-slide-loop 16s ease-in-out infinite;
+  animation: hero-slide-loop 32s ease-in-out infinite;
 }
 
-.reference-hero-photo .hero-slide:nth-child(2) {
-  animation-name: hero-slide-loop-next;
+.reference-hero-photo .hero-slide::after {
+  position: absolute;
+  inset: 0;
+  content: "";
+  pointer-events: none;
+  background: linear-gradient(118deg, rgb(169 182 169 / 20%), transparent 44%, rgb(146 165 210 / 15%));
+  mix-blend-mode: screen;
+  opacity: 0.12;
+  animation: hero-color-wash 8s ease-in-out infinite;
 }
 
 @keyframes hero-slide-loop {
   0%,
-  45% {
+  23% {
     opacity: 1;
     transform: translateX(0);
+  }
+
+  25% {
+    opacity: 0;
+    transform: translateX(-2.5%);
+  }
+
+  25.01%,
+  98% {
+    opacity: 0;
+    transform: translateX(2.5%);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes hero-color-wash {
+  0%,
+  100% {
+    opacity: 0.12;
+    filter: hue-rotate(0deg);
   }
 
   50% {
-    opacity: 0;
-    transform: translateX(-2.5%);
-  }
-
-  50.01%,
-  95% {
-    opacity: 0;
-    transform: translateX(2.5%);
-  }
-
-  100% {
-    opacity: 1;
-    transform: translateX(0);
+    opacity: 0.42;
+    filter: hue-rotate(48deg);
   }
 }
 
-@keyframes hero-slide-loop-next {
-  0%,
-  45% {
-    opacity: 0;
-    transform: translateX(2.5%);
-  }
-
-  50%,
-  95% {
-    opacity: 1;
-    transform: translateX(0);
-  }
-
-  100% {
-    opacity: 0;
-    transform: translateX(-2.5%);
-  }
-}
-
-.reference-hero-photo .hero-slide-wordmark {
+.home-shell .reference-hero-photo .hero-slide-wordmark {
   width: min(88vw, 1100px);
   height: auto;
   aspect-ratio: 2948 / 670;
   object-fit: contain;
-  filter: grayscale(1) invert(1) contrast(1.1);
-  opacity: 0.5;
+  mix-blend-mode: screen;
+  filter: grayscale(1) brightness(0.82) contrast(1.65);
+  opacity: 0.92;
 }
 
 @keyframes hero-image-frame {
@@ -2656,6 +2658,11 @@ button {
 
   .reference-hero-photo .hero-slide:first-child {
     opacity: 1;
+  }
+
+  .reference-hero-photo .hero-slide::after {
+    animation: none;
+    opacity: 0.12;
   }
 }
 
@@ -3455,56 +3462,60 @@ button {
 
 .home-shell {
   --home-accent: #a9b6a9;
-  --home-bg: #f3f1ef;
-  --home-fg: #292827;
-  --home-muted: #746d6b;
+  --home-bg: #050505;
+  --home-fg: #f4f4f4;
+  --home-muted: #a7a7a7;
+  background: var(--home-bg);
+  color: var(--home-fg);
 }
 .home-shell .reference-hero {
-  background: #e8e4e1;
+  background: #050505;
   color: var(--home-fg);
 }
 .home-shell .reference-hero h1 {
   color: var(--home-fg);
 }
 .home-shell .reference-hero-photo::after {
-  background: linear-gradient(90deg, #e8e4e1 0%, rgb(232 228 225 / 88%) 27%, rgb(232 228 225 / 18%) 100%);
+  background:
+    linear-gradient(90deg, #050505 0%, rgb(5 5 5 / 96%) 12%, rgb(5 5 5 / 82%) 40%, rgb(5 5 5 / 66%) 74%, #050505 100%),
+    linear-gradient(0deg, #050505 0%, rgb(5 5 5 / 34%) 42%, rgb(5 5 5 / 68%) 100%);
 }
 .home-shell .reference-hero-photo img {
   left: 64%;
   width: min(72vw, 980px);
-  filter: saturate(0.62) contrast(0.94);
-  opacity: 0.76;
+  filter: brightness(0.72) saturate(1.08) contrast(1.14);
+  opacity: 0.78;
 }
 .home-shell .reference-hero-content .eyebrow,
 .home-shell .reference-hero-content p {
-  color: #625c5a;
+  color: var(--home-muted);
 }
 .home-shell .reference-scroll {
   background: var(--home-accent);
-  color: var(--home-fg);
+  color: #050505;
 }
 .home-shell .ticker {
-  background: #e8e4e1;
+  background: #0a0a0a;
   color: var(--home-fg);
 }
 .home-shell .ticker i {
-  color: #858f83;
+  color: var(--home-accent);
 }
 .home-shell .services-section {
-  background: #e8e4e1;
+  background: #101010;
   color: var(--home-fg);
 }
 .home-shell .manifesto {
-  background: #d9e0d8;
+  background: #0b0b0b;
   color: var(--home-fg);
 }
 .home-shell .manifesto .eyebrow,
 .home-shell .manifesto .serif-italic,
 .home-shell .manifesto-star {
-  color: var(--home-fg);
+  color: var(--home-accent);
 }
 .home-shell .home-film-section {
-  background: #ece8e6;
+  background: #090909;
   color: var(--home-fg);
 }
 .home-film-layout {
@@ -3527,7 +3538,7 @@ button {
   text-wrap: balance;
 }
 .home-film-copy h2 span {
-  color: #879587;
+  color: var(--home-accent);
   font-family: Georgia, "Times New Roman", serif;
   font-style: italic;
   font-weight: 400;
@@ -3554,7 +3565,7 @@ button {
   padding: 0;
   border: 0;
   border-radius: 3px;
-  background: #d5cfcc;
+  background: #141414;
   color: #fff;
   text-align: left;
   cursor: pointer;
@@ -3795,7 +3806,7 @@ button {
 }
 
 .home-shell .home-film-section {
-  background: #f1ead9;
+  background: #090909;
 }
 .home-film-card,
 .film-teaser-image,

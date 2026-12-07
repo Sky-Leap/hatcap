@@ -1,3 +1,5 @@
+import type { CSSProperties } from "react";
+
 export type HeroSlide = {
   src: string;
   alt: string;
@@ -8,7 +10,15 @@ export function HeroSlides({ slides }: { slides: HeroSlide[] }) {
   return (
     <>
       {slides.map((slide, index) => (
-        <div key={slide.src} className="hero-slide" aria-hidden="true">
+        <div
+          key={slide.src}
+          className="hero-slide"
+          aria-hidden="true"
+          style={{
+            animationDuration: `${slides.length * 8}s`,
+            animationDelay: `${index === 0 ? 0 : (index - slides.length) * 8}s`,
+          } as CSSProperties}
+        >
           <img
             src={slide.src}
             alt={slide.alt}

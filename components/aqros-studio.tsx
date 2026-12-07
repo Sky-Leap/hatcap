@@ -18,19 +18,6 @@ import { HeroSlides, type HeroSlide } from "./hero-slides";
 import { HomeFilm } from "./home-film";
 import type { AqrosProject } from "./aqros-project-data";
 
-const heroSlides: HeroSlide[] = [
-  {
-    src: "/aqros-assets/images/gAOqQ7ashqfpKB5NgxNSCeq2ncc.width_4796_height_4032.webp",
-    alt: "Expressive portrait from the HatCap Studio design archive",
-    variant: "photo",
-  },
-  {
-    src: "/aqros-assets/images/t6x4O3L4nPLO98SgFEaoOlGt4.width_2948_height_670.webp",
-    alt: "",
-    variant: "wordmark",
-  },
-];
-
 const nav = [
   { label: "Studio", href: "/studio" },
   { label: "Work", href: "/work" },
@@ -228,6 +215,26 @@ function Home({
   journal: JournalPreview[];
   films: FilmPreview[];
 }) {
+  const heroSlides: HeroSlide[] = [
+    ...["trendloop", "luma-skin", "fabrica"].flatMap((slug) => {
+      const project = projects.find((item) => item.slug === slug);
+      return project
+        ? [
+            {
+              src: project.image,
+              alt: `${project.name} project artwork`,
+              variant: "photo" as const,
+            },
+          ]
+        : [];
+    }),
+    {
+      src: "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/t6x4O3L4nPLO98SgFEaoOlGt4.width_2948_height_670-LqhaNZ7eQiTE3RqAJJRToJA04uwKnw.webp",
+      alt: "",
+      variant: "wordmark",
+    },
+  ];
+
   return (
     <>
       <section className="hero reference-hero">

@@ -15,6 +15,7 @@ import { AqrosProjectDetail } from "./aqros-project-detail";
 import { WebsiteFaq } from "./website-faq";
 import { ThemeToggle } from "./theme-toggle";
 import { HeroSlides, type HeroSlide } from "./hero-slides";
+import { HomeFilm } from "./home-film";
 import type { AqrosProject } from "./aqros-project-data";
 
 const heroSlides: HeroSlide[] = [
@@ -302,9 +303,10 @@ function Home({
         </div>
         <ProjectGrid projects={projects} limit={3} />
       </section>
+      <HomeFilm />
       <section className="services-section section-pad">
         <div className="section-kicker">
-          <span>03 / WHAT WE DO</span>
+          <span>04 / WHAT WE DO</span>
           <span>THOUGHTFULLY, END TO END</span>
         </div>
         <div className="services-head">
@@ -355,7 +357,7 @@ function Home({
       </section>
       <section className="journal-preview section-pad">
         <div className="section-kicker">
-          <span>04 / FIELD NOTES</span>
+          <span>05 / FIELD NOTES</span>
           <Link href="/journal">
             VISIT THE JOURNAL <ArrowUpRight size={14} />
           </Link>

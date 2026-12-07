@@ -8,7 +8,7 @@ export type HeroSlide = {
   variant?: "photo" | "wordmark";
 };
 
-const SLIDE_INTERVAL_MS = 6000;
+const SLIDE_INTERVAL_MS = 8000;
 
 export function HeroSlides({
   slides,

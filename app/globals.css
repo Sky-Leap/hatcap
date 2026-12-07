@@ -955,7 +955,9 @@ button {
 .warm-light-frame::before,
 .warm-light-frame::after,
 .work-page .project-image::before,
-.work-page .project-image::after {
+.work-page .project-image::after,
+.home-shell .work-section .project-image::before,
+.home-shell .work-section .project-image::after {
   content: "";
   position: absolute;
   z-index: 3;
@@ -976,11 +978,13 @@ button {
   animation: image-edge-light 8s linear infinite;
 }
 .warm-light-frame::before,
-.work-page .project-image::before {
+.work-page .project-image::before,
+.home-shell .work-section .project-image::before {
   left: 0;
 }
 .warm-light-frame::after,
-.work-page .project-image::after {
+.work-page .project-image::after,
+.home-shell .work-section .project-image::after {
   right: 0;
   animation-delay: -4s;
 }
@@ -2525,8 +2529,8 @@ button {
   align-items: center;
   justify-content: center;
   isolation: isolate;
-  background: linear-gradient(180deg, #303030 0%, #1a1a1a 90%);
-  color: var(--home-fg);
+  background: var(--home-hero-surface);
+  color: var(--home-hero-ink);
 }
 
 .reference-hero-photo {
@@ -2541,31 +2545,20 @@ button {
   content: "";
   position: absolute;
   inset: 0;
-  background:
-    linear-gradient(
-      90deg,
-      #1a1a1a 0%,
-      rgb(26 26 26 / 72%) 18%,
-      rgb(26 26 26 / 8%) 58%,
-      #1a1a1a 100%
-    ),
-    linear-gradient(0deg, #1a1a1a 0%, transparent 45%, rgb(26 26 26 / 25%) 100%);
+  background: var(--home-hero-overlay);
 }
 
 .reference-hero-photo img {
   position: absolute;
-  width: min(82vw, 904px);
-  height: min(82vh, 760px);
+  width: 100%;
+  height: 100%;
   left: 50%;
-  top: 52%;
+  top: 50%;
   object-fit: cover;
   object-position: center;
   transform: translate(-50%, -50%);
-  opacity: 0.86;
-  border: 1px solid var(--home-accent);
-  box-shadow: 0 0 0 1px rgb(255 255 255 / 12%);
-  animation: hero-image-frame 5s ease-in-out infinite alternate;
-  filter: grayscale(1) contrast(1.08);
+  opacity: 0.94;
+  filter: var(--home-hero-image-filter);
 }
 
 .reference-hero-photo .hero-slide {
@@ -2767,6 +2760,29 @@ button {
   color: var(--home-fg);
 }
 
+.home-shell .work-section .project-image {
+  --image-glow-yellow: #f0d994;
+  --image-glow-orange: #e9a27b;
+  animation: work-image-tone 16s ease-in-out infinite;
+}
+
+.home-shell .work-section .project-image img {
+  translate: 3% 0;
+  animation: work-image-pan 16s ease-in-out infinite;
+  will-change: translate;
+  mix-blend-mode: normal;
+}
+
+.home-shell .work-section .project-card:nth-child(3n + 2) .project-image,
+.home-shell .work-section .project-card:nth-child(3n + 2) .project-image img {
+  animation-delay: -5.3s;
+}
+
+.home-shell .work-section .project-card:nth-child(3n + 3) .project-image,
+.home-shell .work-section .project-card:nth-child(3n + 3) .project-image img {
+  animation-delay: -10.6s;
+}
+
 .home-shell .intro-grid h2 .serif-italic,
 .home-shell .services-head .serif-italic,
 .home-shell .text-link {
@@ -2810,6 +2826,19 @@ button {
 .home-shell .site-footer {
   border-color: #353535;
   background: #141414;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-shell .work-section .project-image,
+  .home-shell .work-section .project-image img,
+  .home-shell .work-section .project-image::before,
+  .home-shell .work-section .project-image::after {
+    animation: none !important;
+  }
+
+  .home-shell .work-section .project-image img {
+    translate: none;
+  }
 }
 
 @media (max-width: 760px) {
@@ -3320,7 +3349,22 @@ button {
   --home-bg: var(--background);
   --home-fg: var(--foreground);
   --home-muted: var(--muted-foreground);
-  --home-accent: #ff7132;
+  --home-accent: var(--accent);
+  --home-hero-surface: #e9e8e3;
+  --home-hero-ink: #191918;
+  --home-hero-image-filter: saturate(0.86) brightness(1.08) contrast(1.02);
+  --home-hero-overlay:
+    linear-gradient(90deg, rgb(245 244 239 / 22%) 0%, rgb(245 244 239 / 4%) 40%, rgb(245 244 239 / 2%) 72%, rgb(245 244 239 / 16%) 100%),
+    linear-gradient(0deg, #f3f1ef 0%, transparent 26%, rgb(245 244 239 / 8%) 100%);
+}
+
+.dark .home-shell {
+  --home-hero-surface: #1a1a1a;
+  --home-hero-ink: #f2f2f2;
+  --home-hero-image-filter: saturate(0.82) brightness(0.94) contrast(1.03);
+  --home-hero-overlay:
+    linear-gradient(90deg, rgb(26 26 26 / 34%) 0%, rgb(26 26 26 / 6%) 42%, rgb(26 26 26 / 4%) 72%, rgb(26 26 26 / 20%) 100%),
+    linear-gradient(0deg, #1a1a1a 0%, transparent 25%, rgb(26 26 26 / 8%) 100%);
 }
 .home-shell .site-header {
   background: color-mix(in srgb, var(--background) 92%, transparent);
@@ -3348,9 +3392,8 @@ button {
 .home-shell .journal-row {
   border-color: var(--border);
 }
-.home-shell .reference-hero,
-.home-shell .reference-hero h1 {
-  color: #f2f2f2;
+.home-shell .reference-hero {
+  color: var(--home-hero-ink);
 }
 .home-shell .reference-hero-content .eyebrow {
   color: #d0d0d0;
@@ -3461,30 +3504,29 @@ button {
 }
 
 .home-shell {
-  --home-accent: #a9b6a9;
-  --home-bg: #050505;
-  --home-fg: #f4f4f4;
-  --home-muted: #a7a7a7;
+  --home-accent: var(--accent);
+  --home-bg: var(--background);
+  --home-fg: var(--foreground);
+  --home-muted: var(--muted-foreground);
   background: var(--home-bg);
   color: var(--home-fg);
 }
 .home-shell .reference-hero {
-  background: #050505;
-  color: var(--home-fg);
+  background: var(--home-hero-surface);
+  color: var(--home-hero-ink);
 }
 .home-shell .reference-hero h1 {
-  color: var(--home-fg);
+  color: var(--home-hero-ink);
 }
 .home-shell .reference-hero-photo::after {
-  background:
-    linear-gradient(90deg, #050505 0%, rgb(5 5 5 / 96%) 12%, rgb(5 5 5 / 82%) 40%, rgb(5 5 5 / 66%) 74%, #050505 100%),
-    linear-gradient(0deg, #050505 0%, rgb(5 5 5 / 34%) 42%, rgb(5 5 5 / 68%) 100%);
+  background: var(--home-hero-overlay);
 }
 .home-shell .reference-hero-photo img {
-  left: 64%;
-  width: min(72vw, 980px);
-  filter: brightness(0.72) saturate(1.08) contrast(1.14);
-  opacity: 0.78;
+  left: 50%;
+  width: 100%;
+  height: 100%;
+  filter: var(--home-hero-image-filter);
+  opacity: 0.94;
 }
 .home-shell .reference-hero-content .eyebrow,
 .home-shell .reference-hero-content p {
@@ -3492,31 +3534,36 @@ button {
 }
 .home-shell .reference-scroll {
   background: var(--home-accent);
-  color: #050505;
+  color: var(--accent-foreground);
 }
 .home-shell .ticker {
-  background: #0a0a0a;
-  color: var(--home-fg);
+  background: var(--secondary);
+  color: var(--foreground);
 }
 .home-shell .ticker i {
   color: var(--home-accent);
 }
 .home-shell .services-section {
-  background: #101010;
-  color: var(--home-fg);
+  background: var(--secondary);
+  color: var(--foreground);
 }
 .home-shell .manifesto {
-  background: #0b0b0b;
-  color: var(--home-fg);
+  background: var(--accent);
+  color: var(--accent-foreground);
 }
 .home-shell .manifesto .eyebrow,
 .home-shell .manifesto .serif-italic,
 .home-shell .manifesto-star {
-  color: var(--home-accent);
+  color: var(--accent-foreground);
 }
 .home-shell .home-film-section {
-  background: #090909;
-  color: var(--home-fg);
+  background: var(--secondary);
+  color: var(--foreground);
+}
+.home-shell .site-footer {
+  border-color: var(--border);
+  background: var(--background);
+  color: var(--foreground);
 }
 .home-film-layout {
   display: grid;
@@ -3806,7 +3853,8 @@ button {
 }
 
 .home-shell .home-film-section {
-  background: #090909;
+  background: var(--secondary);
+  color: var(--foreground);
 }
 .home-film-card,
 .film-teaser-image,

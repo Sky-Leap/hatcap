@@ -210,12 +210,22 @@ function Home({
   projects,
   journal,
   films,
+  studioImage,
+  studioImageAlt,
 }: {
   projects: AqrosProject[];
   journal: JournalPreview[];
   films: FilmPreview[];
+  studioImage?: string;
+  studioImageAlt?: string;
 }) {
   const heroSlides: HeroSlide[] = [
+    ...(studioImage
+      ? [{
+          src: studioImage,
+          alt: studioImageAlt || "A featured image from HatCap Studio",
+        }]
+      : []),
     ...["trendloop", "luma-skin", "fabrica"].flatMap((slug) => {
       const project = projects.find((item) => item.slug === slug);
       return project
@@ -228,42 +238,13 @@ function Home({
           ]
         : [];
     }),
-    {
-      src: "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/t6x4O3L4nPLO98SgFEaoOlGt4.width_2948_height_670-LqhaNZ7eQiTE3RqAJJRToJA04uwKnw.webp",
-      alt: "",
-      variant: "wordmark",
-    },
   ];
 
   return (
     <>
-      <section className="hero reference-hero">
-        <div className="reference-hero-photo">
+      <section className="hero reference-hero" aria-label="HatCap Studio featured work">
+        <div className="reference-hero-photo" aria-hidden="true">
           <HeroSlides slides={heroSlides} />
-        </div>
-        <div className="reference-hero-content">
-          <div className="reference-hero-copy">
-            <span className="eyebrow">
-              HatCap® &nbsp; / &nbsp; INDEPENDENT CREATIVE STUDIO
-            </span>
-            <h1>
-              AI-Driven Studio<span className="registered-mark">®</span>
-            </h1>
-            <p>
-              It&apos;s not just a studio.
-              <br />
-              It&apos;s a design intelligence lab.
-            </p>
-          </div>
-          <button
-            type="button"
-            className="hero-demo-button"
-            onClick={() =>
-              window.dispatchEvent(new Event("open-project-starter"))
-            }
-          >
-            Try the AI project starter <ArrowUpRight size={16} />
-          </button>
         </div>
         <a
           href="#intro"
@@ -526,12 +507,16 @@ export function AqrosStudio({
   projects = [],
   journal = [],
   films = [],
+  studioImage,
+  studioImageAlt,
 }: {
   children?: React.ReactNode;
   editorial?: React.ReactNode;
   projects?: AqrosProject[];
   journal?: JournalPreview[];
   films?: FilmPreview[];
+  studioImage?: string;
+  studioImageAlt?: string;
 }) {
   const pathname = usePathname();
   const projectIndex = pathname.startsWith("/work/")
@@ -554,7 +539,13 @@ export function AqrosStudio({
     ) : pathname === "/pricing" ? (
       <Pricing />
     ) : (
-      <Home projects={projects} journal={journal} films={films} />
+      <Home
+        projects={projects}
+        journal={journal}
+        films={films}
+        studioImage={studioImage}
+        studioImageAlt={studioImageAlt}
+      />
     ));
   return (
     <div className={`studio-shell ${pathname === "/" ? "home-shell" : ""}`}>

@@ -84,6 +84,7 @@ export function ReadingDetail({
   const readTime = Math.max(1, Math.ceil(body.trim().split(/\s+/).length / 200));
   return (
     <article className={`reading-detail reading-detail-${kind}`}>
+      {kind === "novel" && <div className="novel-edge-columns" aria-hidden="true"><i /><i /><i /><i /></div>}
       <Link className="reading-back" href={backHref}><ArrowLeft size={15} aria-hidden="true" />{backLabel}</Link>
       <header className="reading-detail-header">
         <div className="reading-detail-meta">

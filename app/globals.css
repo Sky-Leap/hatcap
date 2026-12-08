@@ -3562,7 +3562,7 @@ button {
 }
 .home-shell .reference-hero-content .eyebrow,
 .home-shell .reference-hero-content p {
-  color: var(--home-muted);
+  color: var(--home-hero-ink);
 }
 .home-shell .reference-scroll {
   background: var(--home-accent);

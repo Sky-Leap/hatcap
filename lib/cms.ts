@@ -10,3 +10,10 @@ export async function getProjects() {
     .sort((a, b) => a.data.order - b.data.order)
     .map((entry) => ({ slug: entry.slug, ...entry.data }))
 }
+
+export async function getFilms() {
+  const entries = await cms.getEntries('films')
+  return entries
+    .filter((entry) => entry.data.status === 'published')
+    .map((entry) => ({ slug: entry.slug, ...entry.data }))
+}

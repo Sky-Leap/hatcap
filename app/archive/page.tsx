@@ -40,11 +40,13 @@ export default async function ArchivePage() {
               href={`/work/${project.slug}`}
               key={project.slug}
             >
-              <img
-                src={project.image}
-                alt={`${project.name} project`}
-                loading="lazy"
-              />
+              <div className="archive-project-image warm-light-frame">
+                <img
+                  src={project.image}
+                  alt={`${project.name} project`}
+                  loading="lazy"
+                />
+              </div>
               <div>
                 <h2>{project.name}</h2>
                 <span>{project.type}</span>

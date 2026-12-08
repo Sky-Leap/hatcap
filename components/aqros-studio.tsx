@@ -238,7 +238,7 @@ function Home({
         behavior: "smooth",
         block: "start",
       });
-    }, 500);
+    }, 150);
 
     return () => window.clearTimeout(timeout);
   }, []);

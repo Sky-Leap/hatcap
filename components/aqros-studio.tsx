@@ -230,17 +230,7 @@ function Home({
   ];
 
   useEffect(() => {
-    window.scrollTo(0, 0);
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-
-    const timeout = window.setTimeout(() => {
-      document.getElementById("studio-film")?.scrollIntoView({
-        behavior: "smooth",
-        block: "start",
-      });
-    }, 150);
-
-    return () => window.clearTimeout(timeout);
+    window.scrollTo({ top: 0, left: 0, behavior: "instant" });
   }, []);
 
   return (

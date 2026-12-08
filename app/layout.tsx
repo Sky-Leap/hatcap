@@ -3,7 +3,6 @@ import type { Metadata, Viewport } from 'next'
 import './globals.css'
 import './reading.css'
 import { ProjectStarter } from '@/components/project-starter'
-import { ChromeBustCanvas } from '@/components/chrome-bust-canvas'
 
 export const metadata: Metadata = {
   title: 'HatCap® Studio — AI-Driven Design Intelligence Lab',
@@ -47,7 +46,6 @@ export default function RootLayout({
     <html lang="en" className="bg-background" data-scroll-behavior="smooth" suppressHydrationWarning>
       <head><script dangerouslySetInnerHTML={{ __html: themeScript }} /></head>
       <body className="font-sans antialiased">
-        <ChromeBustCanvas />
         {children}
         <ProjectStarter />
         {process.env.NODE_ENV === 'production' && <Analytics />}

@@ -10,7 +10,7 @@ import {
   Plus,
   X,
 } from "lucide-react";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { AqrosProjectDetail } from "./aqros-project-detail";
 import { WebsiteFaq } from "./website-faq";
 import { ThemeToggle } from "./theme-toggle";
@@ -228,6 +228,19 @@ function Home({
       variant: "wordmark",
     },
   ];
+
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    const timeout = window.setTimeout(() => {
+      document.getElementById("studio-film")?.scrollIntoView({
+        behavior: "smooth",
+        block: "start",
+      });
+    }, 300);
+
+    return () => window.clearTimeout(timeout);
+  }, []);
 
   return (
     <>

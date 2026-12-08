@@ -2582,17 +2582,17 @@ button {
 
 @keyframes hero-slide-loop {
   0%,
-  23% {
+  44% {
     opacity: 1;
     transform: translateX(0);
   }
 
-  25% {
+  48% {
     opacity: 0;
     transform: translateX(-2.5%);
   }
 
-  25.01%,
+  48.01%,
   98% {
     opacity: 0;
     transform: translateX(2.5%);
@@ -2623,7 +2623,7 @@ button {
   aspect-ratio: 2948 / 670;
   object-fit: contain;
   mix-blend-mode: screen;
-  filter: grayscale(1) brightness(0.82) contrast(1.65);
+  filter: grayscale(1) brightness(1.9) contrast(1.4);
   opacity: 0.92;
 }
 
@@ -2653,6 +2653,12 @@ button {
     opacity: 1;
   }
 
+  .reference-hero-content {
+    animation: none;
+    opacity: 1;
+    visibility: visible;
+  }
+
   .reference-hero-photo .hero-slide::after {
     animation: none;
     opacity: 0.12;
@@ -2669,6 +2675,31 @@ button {
   width: 100%;
   text-align: center;
   margin-top: 140px;
+  animation: hero-copy-loop 8s ease-in-out infinite;
+}
+
+@keyframes hero-copy-loop {
+  0%,
+  44% {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  48% {
+    opacity: 0;
+    visibility: hidden;
+  }
+
+  48.01%,
+  98% {
+    opacity: 0;
+    visibility: hidden;
+  }
+
+  100% {
+    opacity: 1;
+    visibility: visible;
+  }
 }
 
 .reference-hero-content .eyebrow {
@@ -3361,10 +3392,11 @@ button {
 .dark .home-shell {
   --home-hero-surface: #1a1a1a;
   --home-hero-ink: #f2f2f2;
-  --home-hero-image-filter: saturate(0.82) brightness(0.94) contrast(1.03);
+  --home-hero-image-filter: saturate(0.76) brightness(0.68) contrast(1.08);
   --home-hero-overlay:
-    linear-gradient(90deg, rgb(26 26 26 / 34%) 0%, rgb(26 26 26 / 6%) 42%, rgb(26 26 26 / 4%) 72%, rgb(26 26 26 / 20%) 100%),
-    linear-gradient(0deg, #1a1a1a 0%, transparent 25%, rgb(26 26 26 / 8%) 100%);
+  linear-gradient(90deg, rgb(26 26 26 / 48%) 0%, rgb(26 26 26 / 30%) 42%, rgb(26 26 26 / 24%) 72%, rgb(26 26 26 / 42%) 100%),
+  linear-gradient(0deg, #1a1a1a 0%, rgb(26 26 26 / 18%) 25%, rgb(26 26 26 / 26%) 100%);
+
 }
 .home-shell .site-header {
   background: color-mix(in srgb, var(--background) 92%, transparent);

@@ -211,34 +211,22 @@ function Home({
   projects,
   journal,
   films,
-  studioImage,
-  studioImageAlt,
 }: {
   projects: AqrosProject[];
   journal: JournalPreview[];
   films: FilmPreview[];
-  studioImage?: string;
-  studioImageAlt?: string;
 }) {
   const heroSlides: HeroSlide[] = [
-    ...(studioImage
-      ? [{
-          src: studioImage,
-          alt: studioImageAlt || "A featured image from HatCap Studio",
-        }]
-      : []),
-    ...["trendloop", "luma-skin", "fabrica"].flatMap((slug) => {
-      const project = projects.find((item) => item.slug === slug);
-      return project
-        ? [
-            {
-              src: project.image,
-              alt: `${project.name} project artwork`,
-              variant: "photo" as const,
-            },
-          ]
-        : [];
-    }),
+    {
+      src: "/aqros-assets/images/gAOqQ7ashqfpKB5NgxNSCeq2ncc.width_4796_height_4032.webp",
+      alt: "Portrait wearing an immersive design headset",
+      variant: "photo",
+    },
+    {
+      src: "/aqros-assets/images/t6x4O3L4nPLO98SgFEaoOlGt4.width_2948_height_670.webp",
+      alt: "",
+      variant: "wordmark",
+    },
   ];
 
   return (
@@ -246,6 +234,26 @@ function Home({
       <section className="hero reference-hero" aria-label="HatCap Studio featured work">
         <div className="reference-hero-photo" aria-hidden="true">
           <HeroSlides slides={heroSlides} />
+        </div>
+        <div className="reference-hero-content">
+          <span className="eyebrow">HATCAP® / INDEPENDENT CREATIVE STUDIO</span>
+          <div className="reference-hero-copy">
+            <h1>
+              AI-Driven Studio<span className="registered-mark">®</span>
+            </h1>
+            <p>
+              It&apos;s not just a studio.
+              <br />
+              It&apos;s a design intelligence lab.
+            </p>
+            <button
+              className="hero-demo-button"
+              type="button"
+              onClick={() => document.querySelector<HTMLButtonElement>(".starter-launcher")?.click()}
+            >
+              Try the AI project starter <ArrowUpRight size={16} aria-hidden="true" />
+            </button>
+          </div>
         </div>
         <a
           href="#intro"
@@ -532,16 +540,12 @@ export function AqrosStudio({
   projects = [],
   journal = [],
   films = [],
-  studioImage,
-  studioImageAlt,
 }: {
   children?: React.ReactNode;
   editorial?: React.ReactNode;
   projects?: AqrosProject[];
   journal?: JournalPreview[];
   films?: FilmPreview[];
-  studioImage?: string;
-  studioImageAlt?: string;
 }) {
   const pathname = usePathname();
   const projectIndex = pathname.startsWith("/work/")
@@ -568,8 +572,6 @@ export function AqrosStudio({
         projects={projects}
         journal={journal}
         films={films}
-        studioImage={studioImage}
-        studioImageAlt={studioImageAlt}
       />
     ));
   return (

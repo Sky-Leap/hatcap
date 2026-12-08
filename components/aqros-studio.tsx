@@ -230,6 +230,7 @@ function Home({
   ];
 
   useEffect(() => {
+    window.scrollTo(0, 0);
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
     const timeout = window.setTimeout(() => {
@@ -237,7 +238,7 @@ function Home({
         behavior: "smooth",
         block: "start",
       });
-    }, 300);
+    }, 500);
 
     return () => window.clearTimeout(timeout);
   }, []);

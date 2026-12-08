@@ -311,15 +311,30 @@ function Home({
           <span>THOUGHTFULLY, END TO END</span>
         </div>
         <div className="services-head">
-          <h2>
-            Good thinking.
-            <br />
-            <span className="serif-italic">Better making.</span>
-          </h2>
-          <p>
-            Strategy meets craft, sharpened by intelligent tools and good
-            questions.
-          </p>
+          <div className="services-copy">
+            <h2>
+              Good thinking.
+              <br />
+              <span className="serif-italic">Better making.</span>
+            </h2>
+            <p>
+              Strategy meets craft, sharpened by intelligent tools and good
+              questions.
+            </p>
+          </div>
+          <Link className="services-feature-link" href="/work">
+            <span className="services-feature-image">
+              <img
+                src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/OxHNHx8HXIynYlFKTd7VqBfHxyo.width_6003_height_3169-I84vXFFcoPNQ4P7LKfK0AI4RS9USaO.webp"
+                alt="Overhead view of a black sports car in dramatic crimson studio lighting"
+                loading="lazy"
+              />
+            </span>
+            <span className="services-feature-caption">
+              <span>VIEW SELECTED WORK</span>
+              <ArrowUpRight size={16} aria-hidden="true" />
+            </span>
+          </Link>
         </div>
         <div className="service-list">
           {[

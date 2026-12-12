@@ -84,6 +84,7 @@ export function AqrosProjectDetail({
           alt={project.gallery[0].alt}
           loading="lazy"
         />
+        <MusicImageButton trackIndex={0} />
         <span className="case-image-label">
           A NEW PERSPECTIVE, BUILT AROUND PEOPLE.
         </span>
@@ -144,6 +145,7 @@ export function AqrosProjectDetail({
               key={image.image}
             >
               <img src={image.image} alt={image.alt} loading="lazy" />
+              <MusicImageButton trackIndex={0} />
               <figcaption>{image.alt}</figcaption>
             </figure>
           ))}

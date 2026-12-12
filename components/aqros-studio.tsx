@@ -168,33 +168,35 @@ function ProjectGrid({
   return (
     <div className="project-grid">
       {projects.slice(0, limit).map((project, i) => (
-        <Link
-          href={`/work/${project.slug}`}
+        <article
           className={`project-card project-${project.color}`}
           key={project.slug}
         >
           <div className="project-image">
-            <img
-              src={project.image}
-              alt={`${project.name} selected studio work`}
-              loading={i > 1 ? "lazy" : "eager"}
-            />
-            <span className="image-arrow">
-              <ArrowUpRight />
-            </span>
-            <span className="project-number">
-              {String(i + 1).padStart(2, "0")} /{" "}
-              {String(projects.length).padStart(2, "0")}
-            </span>
+            <Link href={`/work/${project.slug}`} aria-label={`View ${project.name} project`}>
+              <img
+                src={project.image}
+                alt={`${project.name} selected studio work`}
+                loading={i > 1 ? "lazy" : "eager"}
+              />
+              <span className="image-arrow">
+                <ArrowUpRight />
+              </span>
+              <span className="project-number">
+                {String(i + 1).padStart(2, "0")} /{" "}
+                {String(projects.length).padStart(2, "0")}
+              </span>
+            </Link>
+            <MusicImageButton trackIndex={0} />
           </div>
           <div className="project-meta">
-            <h3>{project.name}</h3>
+            <h3><Link href={`/work/${project.slug}`}>{project.name}</Link></h3>
             <span>{project.type}</span>
           </div>
-          <span className="project-view">
+          <Link href={`/work/${project.slug}`} className="project-view">
             View project <ArrowUpRight size={14} aria-hidden="true" />
-          </span>
-        </Link>
+          </Link>
+        </article>
       ))}
     </div>
   );
@@ -323,19 +325,22 @@ function Home({
               questions.
             </p>
           </div>
-          <Link className="services-feature-link" href="/work">
+          <div className="services-feature-link">
             <span className="services-feature-image">
-              <img
-                src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/OxHNHx8HXIynYlFKTd7VqBfHxyo.width_6003_height_3169-I84vXFFcoPNQ4P7LKfK0AI4RS9USaO.webp"
-                alt="Overhead view of a black sports car in dramatic crimson studio lighting"
-                loading="lazy"
-              />
+              <Link href="/work" aria-label="View selected work">
+                <img
+                  src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/OxHNHx8HXIynYlFKTd7VqBfHxyo.width_6003_height_3169-I84vXFFcoPNQ4P7LKfK0AI4RS9USaO.webp"
+                  alt="Overhead view of a black sports car in dramatic crimson studio lighting"
+                  loading="lazy"
+                />
+              </Link>
+              <MusicImageButton trackIndex={0} />
             </span>
-            <span className="services-feature-caption">
+            <Link className="services-feature-caption" href="/work">
               <span>VIEW SELECTED WORK</span>
               <ArrowUpRight size={16} aria-hidden="true" />
-            </span>
-          </Link>
+            </Link>
+          </div>
         </div>
         <div className="service-list">
           {[

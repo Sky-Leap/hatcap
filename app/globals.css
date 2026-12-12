@@ -2929,6 +2929,7 @@ button {
   padding-top: 48px;
 }
 .page-editorial-image {
+  position: relative;
   aspect-ratio: 4 / 5;
   max-height: 680px;
   overflow: hidden;
@@ -3611,6 +3612,7 @@ button {
   box-shadow: 0 0 0 2px var(--accent);
 }
 .home-shell .services-feature-image {
+  position: relative;
   display: block;
   overflow: hidden;
   aspect-ratio: 1.78 / 1;
@@ -4018,6 +4020,7 @@ button {
   min-width: 0;
 }
 .film-teaser-image {
+  position: relative;
   display: block;
   overflow: hidden;
   aspect-ratio: 1.8;

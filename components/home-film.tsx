@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { ArrowLeft, ArrowRight, Pause, Play, X } from "lucide-react";
+import { MusicImageButton } from "./music-album-player";
 
 const storySlides = [
   {
@@ -127,16 +128,19 @@ export function HomeFilm({ films }: { films: FilmPreview[] }) {
         {films.length > 0 && (
           <div className="film-teaser-grid" aria-label="More studio films">
             {films.map((film, index) => (
-              <Link className="film-teaser" href={`/film/${film.slug}`} key={film.slug}>
+              <article className="film-teaser" key={film.slug}>
                 <span className="film-teaser-image">
-                  <img src={film.cover} alt={film.coverAlt} loading="lazy" />
+                  <Link href={`/film/${film.slug}`} aria-label={`Watch ${film.title}`}>
+                    <img src={film.cover} alt={film.coverAlt} loading="lazy" />
+                  </Link>
+                  <MusicImageButton trackIndex={0} />
                   <span className="film-teaser-index">FILM 0{index + 1}</span>
                 </span>
-                <span className="film-teaser-meta">
+                <Link className="film-teaser-meta" href={`/film/${film.slug}`}>
                   <span><strong>{film.title}</strong><small>{film.description}</small></span>
                   <ArrowRight aria-hidden="true" />
-                </span>
-              </Link>
+                </Link>
+              </article>
             ))}
           </div>
         )}

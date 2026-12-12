@@ -4,7 +4,7 @@ import { StudioPageContent } from '@/components/studio-page-content'
 import { cms } from '@/lib/cms'
 
 export const metadata = {
-  title: 'About Us | HATCAP® Studio',
+  title: 'Studio | HATCAP®',
   description: 'Meet HATCAP®, the independent creative studio bringing strategy, design, and intelligent tools together.',
 }
 

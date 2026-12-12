@@ -20,7 +20,7 @@ import { HomeFilm } from "./home-film";
 import type { AqrosProject } from "./aqros-project-data";
 
 const nav = [
-  { label: "About us", href: "/studio" },
+  { label: "Studio", href: "/studio" },
   { label: "Work", href: "/work" },
   { label: "Journal", href: "/journal" },
   { label: "Reading", href: "/reading" },

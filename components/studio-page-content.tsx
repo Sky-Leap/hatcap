@@ -21,7 +21,15 @@ export function StudioPageContent({ content }: { content: StudioContent }) {
         <p>{content.heroDescription}</p>
       </section>
       <section className="studio-visual">
-        <img src={content.image} alt={content.imageAlt} />
+        <video className="studio-visual-video" autoPlay muted loop playsInline aria-hidden="true">
+          <source src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/AI-DFRCun4lq62ENL27IAX2w696KQnymI.mp4" type="video/mp4" />
+        </video>
+        <img className="studio-visual-photo" src={content.image} alt={content.imageAlt} />
+        <img
+          className="studio-visual-wordmark"
+          src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/t6x4O3L4nPLO98SgFEaoOlGt4.width_2948_height_670-nSIeY1sNgescy7Wp9AZzLAv4fUrody.webp"
+          alt="Studio wordmark in glossy chrome lettering"
+        />
         <MusicImageButton trackIndex={0} />
         <div className="studio-visual-label">
           HUMAN CURIOSITY

@@ -1,1 +1,0 @@
-The archive is an exported HatCap® Studio site, not a source project. I’ve identified its actual pages and image bundle; I’m using those assets to build a responsive multi-page studio site with the same editorial, AI-forward feel, plus gentle scroll and looping motion.

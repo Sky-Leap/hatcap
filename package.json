@@ -1,6 +1,6 @@
 {
-  "name": "my-project",
-  "version": "0.1.0",
+  "name": "Hatcap-Studio-Projects",
+  "version": "2.1.0",
   "private": true,
   "packageManager": "pnpm@12.3.4",
   "scripts": {

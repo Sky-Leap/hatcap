@@ -12,6 +12,7 @@ import {
 } from "lucide-react";
 import { useEffect, useState } from "react";
 import { AqrosProjectDetail } from "./aqros-project-detail";
+import { MusicAlbumPlayer, MusicImageButton } from "./music-album-player";
 import { WebsiteFaq } from "./website-faq";
 import { ThemeToggle } from "./theme-toggle";
 import { HeroSlides, type HeroSlide } from "./hero-slides";
@@ -19,7 +20,7 @@ import { HomeFilm } from "./home-film";
 import type { AqrosProject } from "./aqros-project-data";
 
 const nav = [
-  { label: "Studio", href: "/studio" },
+  { label: "About us", href: "/studio" },
   { label: "Work", href: "/work" },
   { label: "Journal", href: "/journal" },
   { label: "Reading", href: "/reading" },
@@ -542,7 +543,7 @@ function Pricing() {
             { src: "/aqros-assets/images/xsVTUUqtRuMNLnql8NGmEJKBOEk.width_1038_height_1536.png", alt: "Reflective silver human bust with a finely ridged surface", caption: "Silver figure / material study" },
           ].map((image) => (
             <figure className="pricing-visual" key={image.src}>
-              <div className="pricing-visual-image"><img src={image.src} alt={image.alt} loading="lazy" /></div>
+              <div className="pricing-visual-image"><img src={image.src} alt={image.alt} loading="lazy" /><MusicImageButton trackIndex={0} /></div>
               <figcaption>{image.caption}</figcaption>
             </figure>
           ))}
@@ -594,7 +595,8 @@ export function AqrosStudio({
       />
     ));
   return (
-    <div className={`studio-shell ${pathname === "/" ? "home-shell" : ""}`}>
+    <MusicAlbumPlayer>
+      <div className={`studio-shell ${pathname === "/" ? "home-shell" : ""}`}>
       <a href="#main-content" className="skip-link">
         Skip to content
       </a>
@@ -604,6 +606,7 @@ export function AqrosStudio({
         {editorial}
       </main>
       <Footer />
-    </div>
+      </div>
+    </MusicAlbumPlayer>
   );
 }

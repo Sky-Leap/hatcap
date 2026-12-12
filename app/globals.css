@@ -4260,3 +4260,72 @@ body:has(.film-page) .starter-launcher { display: none; }
   }
 }
 
+@media (min-width: 801px) and (max-width: 1040px) {
+  .site-header { padding: 0 4vw; }
+  .header-note { display: none; }
+  .menu-toggle { display: grid; place-items: center; }
+  .main-nav {
+    display: none;
+    position: absolute;
+    top: 75px;
+    right: 4vw;
+    left: auto;
+    width: min(260px, 90vw);
+    padding: 20px;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 18px;
+    border: 1px solid var(--border);
+    background: var(--background);
+    box-shadow: 0 18px 40px color-mix(in srgb, var(--foreground) 12%, transparent);
+  }
+  .main-nav.nav-open { display: flex; }
+  .main-nav .nav-contact { justify-content: center; }
+}
+
+.album-dock {
+  position: fixed;
+  z-index: 80;
+  right: 20px;
+  bottom: 20px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: min(430px, calc(100vw - 32px));
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  background: color-mix(in srgb, var(--card) 94%, transparent);
+  color: var(--foreground);
+  box-shadow: 0 14px 42px color-mix(in srgb, var(--foreground) 16%, transparent);
+  backdrop-filter: blur(18px);
+}
+.album-dock-icon { display: grid; place-items: center; flex: 0 0 36px; height: 36px; background: var(--primary); color: var(--primary-foreground); }
+.album-dock-icon svg { width: 17px; height: 17px; }
+.album-dock-track { min-width: 0; flex: 1; }
+.album-dock-eyebrow { display: block; margin-bottom: 3px; font: 600 9px/1.4 var(--font-mono); letter-spacing: .12em; }
+.album-dock select { width: 100%; border: 0; padding: 0; background: transparent; color: inherit; font: 500 12px/1.5 var(--font-sans); }
+.album-dock select:focus-visible,
+.album-dock button:focus-visible,
+.album-dock input:focus-visible,
+.image-music-button:focus-visible { outline: 2px solid var(--primary); outline-offset: 3px; }
+.album-dock option { background: var(--card); color: var(--foreground); }
+.album-dock-progress-row { display: flex; align-items: center; gap: 7px; margin-top: 4px; font: 10px/1 var(--font-mono); color: var(--muted-foreground); }
+.album-dock-progress-row input { min-width: 0; flex: 1; height: 3px; accent-color: var(--primary); }
+.album-dock-controls { display: flex; align-items: center; gap: 4px; }
+.album-dock-controls button { display: grid; place-items: center; width: 30px; height: 34px; border: 0; background: transparent; color: var(--foreground); cursor: pointer; }
+.album-dock-controls button svg { width: 16px; height: 16px; }
+.album-dock-controls .album-dock-toggle { width: 36px; height: 36px; background: var(--foreground); color: var(--background); }
+.album-dock-controls .album-dock-toggle svg { width: 17px; height: 17px; }
+.album-dock-error { display: block; margin-top: 3px; color: var(--destructive); font-size: 11px; }
+.image-music-button { position: absolute; z-index: 5; right: 16px; bottom: 16px; display: inline-flex; align-items: center; gap: 7px; border: 1px solid rgb(255 255 255 / 56%); padding: 9px 11px; background: rgb(20 20 20 / 62%); color: #fff; cursor: pointer; backdrop-filter: blur(10px); font: 600 9px/1 var(--font-mono); letter-spacing: .1em; }
+.image-music-button svg { width: 13px; height: 13px; }
+.studio-visual, .case-cover, .pricing-visual-image { position: relative; }
+@media (max-width: 540px) {
+  .album-dock { right: 10px; bottom: 10px; gap: 8px; width: calc(100vw - 20px); padding: 10px; }
+  .album-dock-icon { flex-basis: 30px; height: 30px; }
+  .album-dock-controls { gap: 0; }
+  .album-dock-controls button { width: 26px; }
+  .album-dock-controls .album-dock-toggle { width: 32px; height: 32px; }
+  .image-music-button { right: 10px; bottom: 10px; padding: 8px 9px; }
+}
+

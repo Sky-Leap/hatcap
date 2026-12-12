@@ -4,8 +4,8 @@ import { StudioPageContent } from '@/components/studio-page-content'
 import { cms } from '@/lib/cms'
 
 export const metadata = {
-  title: 'Studio | Arqos Studio',
-  description: 'Meet the independent creative practice bringing strategy, design, and intelligent tools together.',
+  title: 'Studio | HATCAP®',
+  description: 'Meet HATCAP®, the independent creative studio bringing strategy, design, and intelligent tools together.',
 }
 
 export default async function StudioPage() {

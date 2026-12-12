@@ -47,17 +47,14 @@ function Header() {
         onClick={() => setMenuOpen(false)}
       >
         <span className="brand-mark">
-          a<span>®</span>
+          HC<span>®</span>
         </span>
         <span>
-          HatCap<span className="wordmark-dot">.</span>
+        <span className="wordmark-dot"></span>
         </span>
       </Link>
       <div className="header-note">
-        <span className="live-dot" />
-        Independent creative studio
         <br />
-        Working everywhere, 2026
       </div>
       <nav
         id="main-navigation"
@@ -127,7 +124,7 @@ function Footer() {
       <div className="footer-bottom">
         <Link href="/" className="wordmark">
           <span className="brand-mark">
-            a<span>®</span>
+            HC<span>®</span>
           </span>
           <span>
             HatCap<span className="wordmark-dot">.</span>
@@ -342,27 +339,39 @@ function Home({
             </Link>
           </div>
         </div>
-        <div className="service-list">
+               <div className="service-list">
           {[
-            ["01", "Brand identity", "Strategy, naming, visual systems"],
-            ["02", "AI product design", "Research, UX, interface, prototyping"],
+            [
+              "01",
+              "Brand identity",
+              "Strategy, naming, visual systems",
+              "/studio/strategy-and-identity",
+            ],
+            [
+              "02",
+              "AI product design",
+              "Research, UX, interface, prototyping",
+              "/studio/creative-intelligence",
+            ],
             [
               "03",
               "Web design & development",
               "Digital flagships, e-commerce, experiences",
+              "/studio/digital-experiences",
             ],
             [
               "04",
               "Creative automation",
               "Custom AI workflows, tools, and systems",
+              "/studio/creative-intelligence",
             ],
-          ].map(([n, title, desc]) => (
-            <div className="service-row" key={n}>
+          ].map(([n, title, desc, href]) => (
+            <Link href={href} className="service-row" key={n}>
               <span>{n}</span>
               <h3>{title}</h3>
               <p>{desc}</p>
-              <Plus size={18} />
-            </div>
+              <ArrowUpRight size={18} aria-hidden="true" />
+            </Link>
           ))}
         </div>
       </section>

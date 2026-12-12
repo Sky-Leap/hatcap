@@ -22,14 +22,8 @@ export function StudioPageContent({ content }: { content: StudioContent }) {
       </section>
       <section className="studio-visual">
         <video className="studio-visual-video" autoPlay muted loop playsInline aria-hidden="true">
-          <source src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/AI-DFRCun4lq62ENL27IAX2w696KQnymI.mp4" type="video/mp4" />
+          <source src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/AI-6iJFlRElqxppWnFy9pzpcIV31HbRQE.mp4" type="video/mp4" />
         </video>
-        <img className="studio-visual-photo" src={content.image} alt={content.imageAlt} />
-        <img
-          className="studio-visual-wordmark"
-          src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/t6x4O3L4nPLO98SgFEaoOlGt4.width_2948_height_670-nSIeY1sNgescy7Wp9AZzLAv4fUrody.webp"
-          alt="Studio wordmark in glossy chrome lettering"
-        />
         <MusicImageButton trackIndex={0} />
         <div className="studio-visual-label">
           HUMAN CURIOSITY
@@ -69,6 +63,14 @@ export function StudioPageContent({ content }: { content: StudioContent }) {
             <p>{value.description}</p>
           </div>
         ))}
+        <figure className="beliefs-visual">
+          <img
+            src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/QGfxIf8NWr8COrqFrE0rL9Bvko.width_2704_height_3760-wYWiiNcjD5rCZkCgO7U1LEQxUQiGZa.webp"
+            alt="A black-gloved hand holding a smartphone against a bright pink background"
+            loading="lazy"
+          />
+          <figcaption>Curiosity, translated into something tangible.</figcaption>
+        </figure>
       </section>
       <section className="section-pad studio-capabilities">
         <div className="section-kicker">

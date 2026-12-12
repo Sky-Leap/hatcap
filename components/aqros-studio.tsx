@@ -10,8 +10,9 @@ import {
   Plus,
   X,
 } from "lucide-react";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { AqrosProjectDetail } from "./aqros-project-detail";
+import { MusicAlbumPlayer, MusicImageButton } from "./music-album-player";
 import { WebsiteFaq } from "./website-faq";
 import { ThemeToggle } from "./theme-toggle";
 import { HeroSlides, type HeroSlide } from "./hero-slides";
@@ -19,7 +20,7 @@ import { HomeFilm } from "./home-film";
 import type { AqrosProject } from "./aqros-project-data";
 
 const nav = [
-  { label: "Studio", href: "/studio" },
+  { label: "About us", href: "/studio" },
   { label: "Work", href: "/work" },
   { label: "Journal", href: "/journal" },
   { label: "Reading", href: "/reading" },
@@ -229,6 +230,10 @@ function Home({
     },
   ];
 
+  useEffect(() => {
+    window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+  }, []);
+
   return (
     <>
       <section className="hero reference-hero" aria-label="HatCap Studio featured work">
@@ -307,15 +312,30 @@ function Home({
           <span>THOUGHTFULLY, END TO END</span>
         </div>
         <div className="services-head">
-          <h2>
-            Good thinking.
-            <br />
-            <span className="serif-italic">Better making.</span>
-          </h2>
-          <p>
-            Strategy meets craft, sharpened by intelligent tools and good
-            questions.
-          </p>
+          <div className="services-copy">
+            <h2>
+              Good thinking.
+              <br />
+              <span className="serif-italic">Better making.</span>
+            </h2>
+            <p>
+              Strategy meets craft, sharpened by intelligent tools and good
+              questions.
+            </p>
+          </div>
+          <Link className="services-feature-link" href="/work">
+            <span className="services-feature-image">
+              <img
+                src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/OxHNHx8HXIynYlFKTd7VqBfHxyo.width_6003_height_3169-I84vXFFcoPNQ4P7LKfK0AI4RS9USaO.webp"
+                alt="Overhead view of a black sports car in dramatic crimson studio lighting"
+                loading="lazy"
+              />
+            </span>
+            <span className="services-feature-caption">
+              <span>VIEW SELECTED WORK</span>
+              <ArrowUpRight size={16} aria-hidden="true" />
+            </span>
+          </Link>
         </div>
         <div className="service-list">
           {[
@@ -523,7 +543,7 @@ function Pricing() {
             { src: "/aqros-assets/images/xsVTUUqtRuMNLnql8NGmEJKBOEk.width_1038_height_1536.png", alt: "Reflective silver human bust with a finely ridged surface", caption: "Silver figure / material study" },
           ].map((image) => (
             <figure className="pricing-visual" key={image.src}>
-              <div className="pricing-visual-image"><img src={image.src} alt={image.alt} loading="lazy" /></div>
+              <div className="pricing-visual-image"><img src={image.src} alt={image.alt} loading="lazy" /><MusicImageButton trackIndex={0} /></div>
               <figcaption>{image.caption}</figcaption>
             </figure>
           ))}
@@ -575,7 +595,8 @@ export function AqrosStudio({
       />
     ));
   return (
-    <div className={`studio-shell ${pathname === "/" ? "home-shell" : ""}`}>
+    <MusicAlbumPlayer>
+      <div className={`studio-shell ${pathname === "/" ? "home-shell" : ""}`}>
       <a href="#main-content" className="skip-link">
         Skip to content
       </a>
@@ -585,6 +606,7 @@ export function AqrosStudio({
         {editorial}
       </main>
       <Footer />
-    </div>
+      </div>
+    </MusicAlbumPlayer>
   );
 }

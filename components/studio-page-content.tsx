@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import type { cms } from "@/lib/cms";
 import { Ticker } from "./aqros-studio";
+import { MusicImageButton } from "./music-album-player";
 
 type StudioContent = NonNullable<
   Awaited<ReturnType<typeof cms.getEntry<"studio">>>
@@ -21,6 +22,7 @@ export function StudioPageContent({ content }: { content: StudioContent }) {
       </section>
       <section className="studio-visual">
         <img src={content.image} alt={content.imageAlt} />
+        <MusicImageButton trackIndex={0} />
         <div className="studio-visual-label">
           HUMAN CURIOSITY
           <br />

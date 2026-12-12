@@ -90,7 +90,7 @@ export function HomeFilm({ films }: { films: FilmPreview[] }) {
 
   return (
     <>
-      <section className="home-film-section section-pad" aria-labelledby="home-film-title">
+      <section id="studio-film" className="home-film-section section-pad" aria-labelledby="home-film-title">
         <div className="section-kicker">
           <span>03 / A LITTLE FILM</span>
           <span>THOUGHTS, IN FRAMES</span>

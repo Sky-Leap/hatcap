@@ -1244,6 +1244,18 @@ button {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  scale: 1.08;
+  animation: studio-video-sway 8s ease-in-out infinite;
+  will-change: transform;
+}
+@keyframes studio-video-sway {
+  0%,
+  100% {
+    transform: translateX(-1.5%) rotate(-0.7deg);
+  }
+  50% {
+    transform: translateX(1.5%) rotate(0.7deg);
+  }
 }
 .studio-visual-wordmark {
   position: absolute;

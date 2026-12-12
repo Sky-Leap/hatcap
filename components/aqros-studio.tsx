@@ -20,7 +20,7 @@ import { HomeFilm } from "./home-film";
 import type { AqrosProject } from "./aqros-project-data";
 
 const nav = [
-  { label: "Studio", href: "/studio" },
+  { label: "About us", href: "/studio" },
   { label: "Work", href: "/work" },
   { label: "Journal", href: "/journal" },
   { label: "Reading", href: "/reading" },
@@ -168,35 +168,33 @@ function ProjectGrid({
   return (
     <div className="project-grid">
       {projects.slice(0, limit).map((project, i) => (
-        <article
+        <Link
+          href={`/work/${project.slug}`}
           className={`project-card project-${project.color}`}
           key={project.slug}
         >
           <div className="project-image">
-            <Link href={`/work/${project.slug}`} aria-label={`View ${project.name} project`}>
-              <img
-                src={project.image}
-                alt={`${project.name} selected studio work`}
-                loading={i > 1 ? "lazy" : "eager"}
-              />
-              <span className="image-arrow">
-                <ArrowUpRight />
-              </span>
-              <span className="project-number">
-                {String(i + 1).padStart(2, "0")} /{" "}
-                {String(projects.length).padStart(2, "0")}
-              </span>
-            </Link>
-            <MusicImageButton trackIndex={0} />
+            <img
+              src={project.image}
+              alt={`${project.name} selected studio work`}
+              loading={i > 1 ? "lazy" : "eager"}
+            />
+            <span className="image-arrow">
+              <ArrowUpRight />
+            </span>
+            <span className="project-number">
+              {String(i + 1).padStart(2, "0")} /{" "}
+              {String(projects.length).padStart(2, "0")}
+            </span>
           </div>
           <div className="project-meta">
-            <h3><Link href={`/work/${project.slug}`}>{project.name}</Link></h3>
+            <h3>{project.name}</h3>
             <span>{project.type}</span>
           </div>
-          <Link href={`/work/${project.slug}`} className="project-view">
+          <span className="project-view">
             View project <ArrowUpRight size={14} aria-hidden="true" />
-          </Link>
-        </article>
+          </span>
+        </Link>
       ))}
     </div>
   );
@@ -325,22 +323,19 @@ function Home({
               questions.
             </p>
           </div>
-          <div className="services-feature-link">
+          <Link className="services-feature-link" href="/work">
             <span className="services-feature-image">
-              <Link href="/work" aria-label="View selected work">
-                <img
-                  src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/OxHNHx8HXIynYlFKTd7VqBfHxyo.width_6003_height_3169-I84vXFFcoPNQ4P7LKfK0AI4RS9USaO.webp"
-                  alt="Overhead view of a black sports car in dramatic crimson studio lighting"
-                  loading="lazy"
-                />
-              </Link>
-              <MusicImageButton trackIndex={0} />
+              <img
+                src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/OxHNHx8HXIynYlFKTd7VqBfHxyo.width_6003_height_3169-I84vXFFcoPNQ4P7LKfK0AI4RS9USaO.webp"
+                alt="Overhead view of a black sports car in dramatic crimson studio lighting"
+                loading="lazy"
+              />
             </span>
-            <Link className="services-feature-caption" href="/work">
+            <span className="services-feature-caption">
               <span>VIEW SELECTED WORK</span>
               <ArrowUpRight size={16} aria-hidden="true" />
-            </Link>
-          </div>
+            </span>
+          </Link>
         </div>
         <div className="service-list">
           {[

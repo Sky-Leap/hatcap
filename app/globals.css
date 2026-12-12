@@ -1232,49 +1232,26 @@ button {
 .studio-visual {
   position: relative;
   margin: 0 7.5vw;
-  height: min(64vw, 560px);
+  height: min(78vw, 680px);
   overflow: hidden;
-  isolation: isolate;
-  background: #181818;
+  background: #e6e0e3;
 }
-.studio-visual-video {
-  position: absolute;
-  z-index: 0;
-  inset: 0;
+.studio-visual img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  scale: 1.08;
-  animation: studio-video-sway 8s ease-in-out infinite;
+  object-position: center 46%;
+  transform: scale(1.08) translateX(2.5%);
+  animation: studio-visual-pan 10s ease-in-out infinite;
   will-change: transform;
 }
-@keyframes studio-video-sway {
+@keyframes studio-visual-pan {
   0%,
   100% {
-    transform: translateX(-1.5%) rotate(-0.7deg);
+    transform: scale(1.08) translateX(2.5%);
   }
   50% {
-    transform: translateX(1.5%) rotate(0.7deg);
-  }
-}
-.studio-visual-wordmark {
-  position: absolute;
-  z-index: 1;
-  top: 50%;
-  left: 50%;
-  width: min(68%, 760px);
-  height: auto;
-  transform: translate(-50%, -50%);
-  animation: studio-wordmark-slide 8s ease-in-out infinite;
-  will-change: transform;
-}
-@keyframes studio-wordmark-slide {
-  0%,
-  100% {
-    transform: translate(calc(-50% - 2.5%), -50%) rotate(-1deg);
-  }
-  50% {
-    transform: translate(calc(-50% + 2.5%), -50%) rotate(1deg);
+    transform: scale(1.08) translateX(-2.5%);
   }
 }
 .studio-visual-label {
@@ -1448,35 +1425,6 @@ button {
   letter-spacing: -0.045em;
   margin: 0;
 }
-.beliefs-visual {
-  width: min(38vw, 440px);
-  margin: 56px 0 0 auto;
-  overflow: hidden;
-  background: var(--card);
-}
-.beliefs-visual img {
-  display: block;
-  width: 100%;
-  aspect-ratio: 4 / 5;
-  object-fit: cover;
-  animation: beliefs-image-slide 8s ease-in-out infinite;
-  will-change: transform;
-}
-.beliefs-visual figcaption {
-  padding-top: 12px;
-  color: var(--muted-foreground);
-  font-size: 12px;
-  line-height: 1.5;
-}
-@keyframes beliefs-image-slide {
-  0%,
-  100% {
-    transform: scale(1.05) translateX(-2%) rotate(-1deg);
-  }
-  50% {
-    transform: scale(1.05) translateX(2%) rotate(1deg);
-  }
-}
 .work-hero {
   min-height: 440px;
 }
@@ -1646,14 +1594,7 @@ button {
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .studio-visual-video {
-    display: none;
-  }
-  .studio-visual-wordmark {
-    animation: none;
-    transform: translate(-50%, -50%);
-  }
-  .beliefs-visual img {
+  .studio-visual img {
     animation: none;
     transform: none;
   }
@@ -1843,10 +1784,6 @@ button {
   .value-row > p {
     grid-column: 2;
     margin-top: -3px;
-  }
-  .beliefs-visual {
-    width: min(82%, 400px);
-    margin-top: 40px;
   }
   .pricing-grid {
     grid-template-columns: 1fr;
@@ -2992,7 +2929,6 @@ button {
   padding-top: 48px;
 }
 .page-editorial-image {
-  position: relative;
   aspect-ratio: 4 / 5;
   max-height: 680px;
   overflow: hidden;
@@ -3675,7 +3611,6 @@ button {
   box-shadow: 0 0 0 2px var(--accent);
 }
 .home-shell .services-feature-image {
-  position: relative;
   display: block;
   overflow: hidden;
   aspect-ratio: 1.78 / 1;
@@ -4083,7 +4018,6 @@ button {
   min-width: 0;
 }
 .film-teaser-image {
-  position: relative;
   display: block;
   overflow: hidden;
   aspect-ratio: 1.8;

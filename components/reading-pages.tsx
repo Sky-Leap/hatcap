@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import { Content } from "v0-cms/react";
-import { MusicImageButton } from "./music-album-player";
 
 export type ReadingEntry = {
   slug: string;
@@ -49,23 +48,20 @@ export function ReadingShelf({
     <div className="reading-grid">
       {entries.map((entry) => (
         <article className="reading-card" key={entry.slug}>
-          <div className="reading-card-link">
+          <Link href={`${collectionHref}/${entry.slug}`} className="reading-card-link">
             {entry.image && (
               <div className="reading-card-image">
-                <Link href={`${collectionHref}/${entry.slug}`} aria-label={`Read ${entry.title}`}>
-                  <img src={entry.image} alt={entry.imageAlt || ""} loading="lazy" />
-                  <span className="reading-card-arrow"><ArrowUpRight size={18} aria-hidden="true" /></span>
-                </Link>
-                <MusicImageButton trackIndex={0} />
+                <img src={entry.image} alt={entry.imageAlt || ""} loading="lazy" />
+                <span className="reading-card-arrow"><ArrowUpRight size={18} aria-hidden="true" /></span>
               </div>
             )}
             <div className="reading-card-copy">
               <span className="reading-card-meta">{entry.genre || entry.category || "A HatCap reading"} · {entry.date}</span>
-              <h2><Link href={`${collectionHref}/${entry.slug}`}>{entry.title}</Link></h2>
+              <h2>{entry.title}</h2>
               <p>{entry.description}</p>
               <span className="reading-card-author">By {entry.author}</span>
             </div>
-          </div>
+          </Link>
         </article>
       ))}
     </div>
@@ -104,7 +100,6 @@ export function ReadingDetail({
       {entry.image && (
         <figure className="reading-detail-image">
           <img src={entry.image} alt={entry.imageAlt || ""} />
-          <MusicImageButton trackIndex={0} />
         </figure>
       )}
       <div className={`reading-detail-body${kind === "poem" ? " reading-poem-body" : ""}`}>

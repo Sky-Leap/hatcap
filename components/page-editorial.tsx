@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { cms } from "@/lib/cms";
-import { MusicImageButton } from "./music-album-player";
 
 export async function PageEditorial({
   slug,
@@ -26,7 +25,6 @@ export async function PageEditorial({
           }`}
         >
           <img src={story.image} alt={story.imageAlt} loading="lazy" />
-          <MusicImageButton trackIndex={0} />
         </div>
         <div className="page-editorial-copy">
           <h2>

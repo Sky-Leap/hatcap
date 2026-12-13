@@ -3,6 +3,7 @@ import { ArrowRight, ArrowUpRight } from "lucide-react";
 import type { cms } from "@/lib/cms";
 import { Ticker } from "./aqros-studio";
 import { MusicImageButton } from "./music-album-player";
+import { StudioImageCarousel } from "./studio-image-carousel";
 
 type StudioContent = NonNullable<
   Awaited<ReturnType<typeof cms.getEntry<"studio">>>
@@ -21,7 +22,16 @@ export function StudioPageContent({ content }: { content: StudioContent }) {
         <p>{content.heroDescription}</p>
       </section>
       <section className="studio-visual">
-        <img src={content.image} alt={content.imageAlt} />
+        <StudioImageCarousel
+          slides={[
+            { src: content.image, alt: content.imageAlt },
+            ...(content.gallery ?? []).map((slide) => ({
+              src: slide.image,
+              alt: slide.alt,
+              fit: slide.fit,
+            })),
+          ]}
+        />
         <MusicImageButton trackIndex={0} />
         <div className="studio-visual-label">
           HUMAN CURIOSITY

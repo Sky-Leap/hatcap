@@ -31,6 +31,11 @@ export default defineConfig({
         heroDescription: fields.textarea(),
         image: fields.image(),
         imageAlt: z.string(),
+        gallery: z.array(z.object({
+          image: fields.image(),
+          alt: z.string(),
+          fit: z.enum(['cover', 'contain']).optional(),
+        })).optional(),
         approachLead: z.string(),
         approachParagraphs: z.array(fields.textarea()),
         values: z.array(z.object({ title: z.string(), description: fields.textarea() })),

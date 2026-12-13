@@ -5,6 +5,10 @@ heroSecond: Wide aperture.
 heroDescription: Independent by design. Intelligent by nature. A creative practice for a world that won't sit still.
 image: /aqros-assets/images/QGfxIf8NWr8COrqFrE0rL9Bvko.width_2704_height_3760.webp
 imageAlt: A black-gloved hand holding a phone against a pink background
+gallery:
+  - image: https://hebbkx1anhila5yf.public.blob.vercel-storage.com/portrait-tovLufluJuQR1YSirU3D6lrC8EkUGL.png
+    alt: Stylized 3D portrait with swept dark hair and hoop earrings
+    fit: contain
 approachLead: The best work lives between instinct and intention.
 approachParagraphs:
   - We bring strategy, design, and emerging technology into the same room from day one. That means fewer handoffs, more honest collaboration, and ideas that hold up in the real world.

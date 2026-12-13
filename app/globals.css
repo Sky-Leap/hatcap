@@ -1236,14 +1236,46 @@ button {
   overflow: hidden;
   background: #e6e0e3;
 }
-.studio-visual img {
+.studio-gallery {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+.studio-gallery-track {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  transition: transform 700ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+.studio-gallery-slide {
+  position: relative;
+  flex: 0 0 100%;
+  min-width: 0;
+  height: 100%;
+  overflow: hidden;
+}
+.studio-gallery-slide img {
+  display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
   object-position: center 46%;
   transform: scale(1.08) translateX(2.5%);
-  animation: studio-visual-pan 10s ease-in-out infinite;
+  animation: studio-visual-pan 8s ease-in-out infinite;
   will-change: transform;
+}
+.studio-gallery-slide[data-fit="contain"] {
+  background: var(--background);
+}
+.studio-gallery-slide[data-fit="contain"] img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+  transform: none;
+  animation: none;
+  will-change: auto;
 }
 @keyframes studio-visual-pan {
   0%,
@@ -1254,8 +1286,40 @@ button {
     transform: scale(1.08) translateX(-2.5%);
   }
 }
+.studio-gallery-arrow {
+  position: absolute;
+  z-index: 3;
+  top: 50%;
+  display: grid;
+  width: 48px;
+  height: 48px;
+  place-items: center;
+  border: 1px solid var(--muted-foreground);
+  border-radius: 999px;
+  background: var(--background);
+  color: var(--foreground);
+  opacity: 0.88;
+  cursor: pointer;
+  transform: translateY(-50%);
+  transition: opacity 180ms ease, transform 180ms ease;
+}
+.studio-gallery-arrow:hover {
+  opacity: 1;
+  transform: translateY(-50%) scale(1.06);
+}
+.studio-gallery-arrow:focus-visible {
+  outline: 2px solid var(--foreground);
+  outline-offset: 4px;
+}
+.studio-gallery-arrow--previous {
+  left: 20px;
+}
+.studio-gallery-arrow--next {
+  right: 20px;
+}
 .studio-visual-label {
   position: absolute;
+  z-index: 1;
   bottom: 25px;
   left: 25px;
   color: #fff;
@@ -1594,9 +1658,13 @@ button {
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .studio-visual img {
+  .studio-gallery-track {
+    transition: none;
+  }
+  .studio-gallery-slide img {
     animation: none;
     transform: none;
+    will-change: auto;
   }
   .warm-light-frame,
   .warm-light-frame img,

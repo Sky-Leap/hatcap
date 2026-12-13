@@ -15,8 +15,8 @@ export function HeroSlides({ slides }: { slides: HeroSlide[] }) {
           className="hero-slide"
           aria-hidden="true"
           style={{
-            animationDuration: `${slides.length * 4}s`,
-            animationDelay: `${index === 0 ? 0 : (index - slides.length) * 4}s`,
+            animationDuration: "8s",
+            animationDelay: "0s",
           } as CSSProperties}
         >
           <img

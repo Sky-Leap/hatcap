@@ -2631,10 +2631,10 @@ button {
 
 .reference-hero-photo .hero-slide {
   position: absolute;
-  inset: 0;
-  opacity: 0;
-  transform: translateX(2.5%);
-  animation: hero-slide-loop 32s ease-in-out infinite;
+  inset: -4%;
+  opacity: 1;
+  transform: translateX(0) rotate(0deg) scale(1.06);
+  animation: hero-slide-loop 8s ease-in-out infinite;
 }
 
 .reference-hero-photo .hero-slide::after {
@@ -2650,25 +2650,20 @@ button {
 
 @keyframes hero-slide-loop {
   0%,
-  44% {
-    opacity: 1;
-    transform: translateX(0);
-  }
-
-  48% {
-    opacity: 0;
-    transform: translateX(-2.5%);
-  }
-
-  48.01%,
-  98% {
-    opacity: 0;
-    transform: translateX(2.5%);
-  }
-
   100% {
-    opacity: 1;
-    transform: translateX(0);
+    transform: translateX(0) rotate(0deg) scale(1.06);
+  }
+
+  25% {
+    transform: translateX(1.5%) rotate(1deg) scale(1.06);
+  }
+
+  50% {
+    transform: translateX(0) rotate(0deg) scale(1.06);
+  }
+
+  75% {
+    transform: translateX(-1.5%) rotate(-1deg) scale(1.06);
   }
 }
 

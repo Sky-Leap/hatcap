@@ -223,11 +223,6 @@ function Home({
       alt: "Portrait wearing an immersive design headset",
       variant: "photo",
     },
-    {
-      src: "/aqros-assets/images/t6x4O3L4nPLO98SgFEaoOlGt4.width_2948_height_670.webp",
-      alt: "",
-      variant: "wordmark",
-    },
   ];
 
   useEffect(() => {

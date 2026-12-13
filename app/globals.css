@@ -4384,6 +4384,7 @@ body:has(.film-page) .starter-launcher { display: none; }
 .image-music-button svg { width: 13px; height: 13px; }
 .studio-visual, .case-cover, .pricing-visual-image { position: relative; }
 @media (max-width: 540px) {
+  .reference-scroll { bottom: 100px; }
   .album-dock { right: 10px; bottom: 10px; gap: 8px; width: calc(100vw - 20px); padding: 10px; }
   .album-dock-icon { flex-basis: 30px; height: 30px; }
   .album-dock-controls { gap: 0; }
